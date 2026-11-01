@@ -63,11 +63,6 @@
    <script type="text/javascript" src="{{ asset('new-assets/js/blazy.min.js') }}" id="blazy-js-js"></script>
    <script type="text/javascript" src="{{ asset('new-assets/js/swiper.js') }}" id="swiper-js-js"></script>
    <script type="text/javascript" src="{{ asset('new-assets/js/rplg.js') }}" id="rplg-js-js"></script>
-   <link rel="https://api.w.org/" href="https://www.thebombayskinclinic.com/wp-json/" />
-   <link rel="alternate" title="JSON" type="application/json" href="https://www.thebombayskinclinic.com/wp-json/wp/v2/pages/8" />
-   <link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.thebombayskinclinic.com/xmlrpc.php?rsd" />
-   <link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://www.thebombayskinclinic.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.thebombayskinclinic.com%2F" />
-   <link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://www.thebombayskinclinic.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.thebombayskinclinic.com%2F&#038;format=xml" />
    <style type="text/css" id="css-fb-visibility">
       @media screen and (max-width: 640px) {
          .fusion-no-small-visibility {
@@ -409,7 +404,8 @@
     </script>
 
     <meta name="google-site-verification" content="d7HHs-5r-f4iQC9k4KoR8Q7_qQ7_1LN3pDFp78QHi0c" />
-   
+    <link rel="stylesheet" href="{{ asset('new-assets/css/fab-fixes.css') }}">
+
 </head>
 
 <body data-rsssl=1 class="home page-template-default page page-id-8 fusion-image-hovers fusion-pagination-sizing fusion-button_type-flat fusion-button_span-no fusion-button_gradient-linear avada-image-rollover-circle-yes avada-image-rollover-yes avada-image-rollover-direction-left fusion-body ltr fusion-sticky-header no-tablet-sticky-header no-mobile-slidingbar no-desktop-totop no-mobile-totop avada-has-rev-slider-styles fusion-disable-outline fusion-sub-menu-fade mobile-logo-pos-left layout-wide-mode avada-has-boxed-modal-shadow-none layout-scroll-offset-full avada-has-zero-margin-offset-top fusion-top-header menu-text-align-center mobile-menu-design-modern fusion-show-pagination-text fusion-header-layout-v6 avada-responsive avada-footer-fx-none avada-menu-highlight-style-bar fusion-search-form-clean fusion-main-menu-search-overlay fusion-avatar-circle avada-dropdown-styles avada-blog-layout-large avada-blog-archive-layout-large avada-header-shadow-no avada-menu-icon-position-left avada-has-megamenu-shadow avada-has-mainmenu-dropdown-divider avada-has-header-100-width avada-has-100-footer avada-has-breadcrumb-mobile-hidden avada-has-titlebar-hide avada-has-pagination-padding avada-flyout-menu-direction-fade avada-ec-views-v1" data-awb-post-id="8">
@@ -1064,7 +1060,6 @@
          }
 
       </style>
-      <link rel='stylesheet' id='wp-block-library-css' href='https://www.thebombayskinclinic.com/wp-includes/css/dist/block-library/style.min.css?ver=abf1639e42bd692c6c98071add9ab41d' type='text/css' media='all' />
       <style id='wp-block-library-theme-inline-css' type='text/css'>
          .wp-block-audio :where(figcaption) {
             color: #555;
@@ -1390,8 +1385,6 @@
          /* ]]> */
 
       </script>
-      <script type="text/javascript" src="https://www.thebombayskinclinic.com/wp-content/themes/Avada/includes/lib/assets/min/js/general/fusion-equal-heights.js?ver=1" id="fusion-equal-heights-js"></script>
-      <script type="text/javascript" src="https://www.thebombayskinclinic.com/wp-content/themes/Avada/includes/lib/assets/min/js/library/fusion-parallax.js?ver=1" id="fusion-parallax-js"></script>
       <script type="text/javascript" id="fusion-video-general-js-extra">
          /* <![CDATA[ */
          var fusionVideoGeneralVars = {
@@ -1401,7 +1394,6 @@
          /* ]]> */
 
       </script>
-      <script type="text/javascript" src="https://www.thebombayskinclinic.com/wp-content/themes/Avada/includes/lib/assets/min/js/library/fusion-video-general.js?ver=1" id="fusion-video-general-js"></script>
       <script type="text/javascript" id="fusion-video-bg-js-extra">
          /* <![CDATA[ */
          var fusionVideoBgVars = {
@@ -1411,7 +1403,6 @@
          /* ]]> */
 
       </script>
-      <script type="text/javascript" src="https://www.thebombayskinclinic.com/wp-content/themes/Avada/includes/lib/assets/min/js/library/fusion-video-bg.js?ver=1" id="fusion-video-bg-js"></script>
       <script type="text/javascript" id="fusion-lightbox-js-extra">
          /* <![CDATA[ */
          var fusionLightboxVars = {
@@ -1475,16 +1466,6 @@
          /* ]]> */
 
       </script>
-      <script type="text/javascript" src="https://www.thebombayskinclinic.com/wp-content/themes/Avada/includes/lib/assets/min/js/general/fusion-lightbox.js?ver=1" id="fusion-lightbox-js"></script>
-      <script type="text/javascript" src="https://www.thebombayskinclinic.com/wp-content/themes/Avada/includes/lib/assets/min/js/library/jquery.sticky-kit.js?ver=1.1.2" id="jquery-sticky-kit-js"></script>
-      <script type="text/javascript" src="https://www.thebombayskinclinic.com/wp-content/themes/Avada/includes/lib/assets/min/js/library/fusion-youtube.js?ver=2.2.1" id="fusion-youtube-js"></script>
-      <script type="text/javascript" src="https://www.thebombayskinclinic.com/wp-content/themes/Avada/assets/min/js/general/avada-general-footer.js?ver=7.11.9" id="avada-general-footer-js"></script>
-      <script type="text/javascript" src="https://www.thebombayskinclinic.com/wp-content/themes/Avada/assets/min/js/general/avada-quantity.js?ver=7.11.9" id="avada-quantity-js"></script>
-      <script type="text/javascript" src="https://www.thebombayskinclinic.com/wp-content/themes/Avada/assets/min/js/general/avada-crossfade-images.js?ver=7.11.9" id="avada-crossfade-images-js"></script>
-      <script type="text/javascript" src="https://www.thebombayskinclinic.com/wp-content/themes/Avada/assets/min/js/general/avada-select.js?ver=7.11.9" id="avada-select-js"></script>
-      <script type="text/javascript" src="https://www.thebombayskinclinic.com/wp-content/themes/Avada/assets/min/js/general/avada-contact-form-7.js?ver=7.11.9" id="avada-contact-form-7-js"></script>
-      <script type="text/javascript" src="https://www.thebombayskinclinic.com/wp-content/themes/Avada/includes/lib/assets/min/js/general/fusion-alert.js?ver=abf1639e42bd692c6c98071add9ab41d" id="fusion-alert-js"></script>
-      <script type="text/javascript" src="https://www.thebombayskinclinic.com/wp-content/plugins/fusion-builder/assets/js/min/general/awb-off-canvas.js?ver=3.11.9" id="awb-off-canvas-js"></script>
       <script type="text/javascript" id="fusion-flexslider-js-extra">
          /* <![CDATA[ */
          var fusionFlexSliderVars = {
@@ -1498,11 +1479,6 @@
          /* ]]> */
 
       </script>
-      <script type="text/javascript" src="https://www.thebombayskinclinic.com/wp-content/themes/Avada/includes/lib/assets/min/js/general/fusion-flexslider.js?ver=abf1639e42bd692c6c98071add9ab41d" id="fusion-flexslider-js"></script>
-      <script type="text/javascript" src="https://www.thebombayskinclinic.com/wp-content/plugins/fusion-builder/assets/js/min/general/fusion-column-legacy.js?ver=abf1639e42bd692c6c98071add9ab41d" id="fusion-column-legacy-js"></script>
-      <script type="text/javascript" src="https://www.thebombayskinclinic.com/wp-content/plugins/fusion-builder/assets/js/min/general/awb-background-slider.js?ver=abf1639e42bd692c6c98071add9ab41d" id="awb-background-slider-js"></script>
-      <script type="text/javascript" src="https://www.thebombayskinclinic.com/wp-content/plugins/fusion-builder/assets/js/min/library/lite-yt-embed.js?ver=abf1639e42bd692c6c98071add9ab41d" id="lite-youtube-js"></script>
-      <script type="text/javascript" src="https://www.thebombayskinclinic.com/wp-content/plugins/fusion-builder/assets/js/min/general/fusion-toggles.js?ver=abf1639e42bd692c6c98071add9ab41d" id="fusion-toggles-js"></script>
       <script type="text/javascript" id="awb-carousel-js-extra">
          /* <![CDATA[ */
          var awbCarouselVars = {
@@ -1512,7 +1488,6 @@
          /* ]]> */
 
       </script>
-      <script type="text/javascript" src="https://www.thebombayskinclinic.com/wp-content/themes/Avada/includes/lib/assets/min/js/general/awb-carousel.js?ver=abf1639e42bd692c6c98071add9ab41d" id="awb-carousel-js"></script>
       <script type="text/javascript" id="fusion-container-js-extra">
          /* <![CDATA[ */
          var fusionContainerVars = {
@@ -1524,8 +1499,6 @@
          /* ]]> */
 
       </script>
-      <script type="text/javascript" src="https://www.thebombayskinclinic.com/wp-content/plugins/fusion-builder/assets/js/min/general/fusion-container.js?ver=3.11.9" id="fusion-container-js"></script>
-      <script type="text/javascript" src="https://www.thebombayskinclinic.com/wp-content/themes/Avada/assets/min/js/library/jquery.elasticslider.js?ver=7.11.9" id="jquery-elastic-slider-js"></script>
       <script type="text/javascript" id="avada-elastic-slider-js-extra">
          /* <![CDATA[ */
          var avadaElasticSliderVars = {
@@ -1538,7 +1511,6 @@
          /* ]]> */
 
       </script>
-      <script type="text/javascript" src="https://www.thebombayskinclinic.com/wp-content/themes/Avada/assets/min/js/general/avada-elastic-slider.js?ver=7.11.9" id="avada-elastic-slider-js"></script>
       <script type="text/javascript" id="avada-drop-down-js-extra">
          /* <![CDATA[ */
          var avadaSelectVars = {
@@ -1547,7 +1519,6 @@
          /* ]]> */
 
       </script>
-      <script type="text/javascript" src="https://www.thebombayskinclinic.com/wp-content/themes/Avada/assets/min/js/general/avada-drop-down.js?ver=7.11.9" id="avada-drop-down-js"></script>
       <script type="text/javascript" id="avada-header-js-extra">
          /* <![CDATA[ */
          var avadaHeaderVars = {
@@ -1573,7 +1544,6 @@
          /* ]]> */
 
       </script>
-      <script type="text/javascript" src="https://www.thebombayskinclinic.com/wp-content/themes/Avada/assets/min/js/general/avada-header.js?ver=7.11.9" id="avada-header-js"></script>
       <script type="text/javascript" id="avada-menu-js-extra">
          /* <![CDATA[ */
          var avadaMenuVars = {
@@ -1595,9 +1565,6 @@
          /* ]]> */
 
       </script>
-      <script type="text/javascript" src="https://www.thebombayskinclinic.com/wp-content/themes/Avada/assets/min/js/general/avada-menu.js?ver=7.11.9" id="avada-menu-js"></script>
-      <script type="text/javascript" src="https://www.thebombayskinclinic.com/wp-content/themes/Avada/assets/min/js/library/bootstrap.scrollspy.js?ver=7.11.9" id="bootstrap-scrollspy-js"></script>
-      <script type="text/javascript" src="https://www.thebombayskinclinic.com/wp-content/themes/Avada/assets/min/js/general/avada-scrollspy.js?ver=7.11.9" id="avada-scrollspy-js"></script>
       <script type="text/javascript" id="fusion-responsive-typography-js-extra">
          /* <![CDATA[ */
          var fusionTypographyVars = {
@@ -1609,7 +1576,6 @@
          /* ]]> */
 
       </script>
-      <script type="text/javascript" src="https://www.thebombayskinclinic.com/wp-content/themes/Avada/includes/lib/assets/min/js/general/fusion-responsive-typography.js?ver=3.11.9" id="fusion-responsive-typography-js"></script>
       <script type="text/javascript" id="fusion-scroll-to-anchor-js-extra">
          /* <![CDATA[ */
          var fusionScrollToAnchorVars = {
@@ -1620,8 +1586,6 @@
          /* ]]> */
 
       </script>
-      <script type="text/javascript" src="https://www.thebombayskinclinic.com/wp-content/themes/Avada/includes/lib/assets/min/js/general/fusion-scroll-to-anchor.js?ver=3.11.9" id="fusion-scroll-to-anchor-js"></script>
-      <script type="text/javascript" src="https://www.thebombayskinclinic.com/wp-content/themes/Avada/includes/lib/assets/min/js/general/fusion-general-global.js?ver=3.11.9" id="fusion-general-global-js"></script>
       <script type="text/javascript" id="fusion-video-js-extra">
          /* <![CDATA[ */
          var fusionVideoVars = {
@@ -1630,7 +1594,6 @@
          /* ]]> */
 
       </script>
-      <script type="text/javascript" src="https://www.thebombayskinclinic.com/wp-content/plugins/fusion-builder/assets/js/min/general/fusion-video.js?ver=3.11.9" id="fusion-video-js"></script>
 
 
       <div id="footerfixed">
@@ -1643,6 +1606,7 @@
       </div>
    </div>
 
+   <script src="{{ asset('new-assets/js/fab-fixes.js') }}"></script>
 </body>
 <script>
    'undefined' === typeof _trfq || (window._trfq = []);
