@@ -24,6 +24,7 @@
             <h3 class="card-title mb-0"><i class="fas fa-address-card mr-2"></i>Contact Form Submissions
               <span class="badge badge-secondary ml-2">{{ count($contacts) }}</span>
             </h3>
+            @include('admin.partials.export-leads')
           </div>
           <div class="card-body table-responsive">
             <table id="example1" class="table table-hover table-bordered" style="width:100%">

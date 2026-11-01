@@ -30,6 +30,7 @@ Route::get('/admin/dashboard',[AdminController::class,'dashboard']);
 Route::post('/admin/logout', [AdminController::class, 'logout']);
 Route::get('/admin/contact',[AdminController::class,'contact']);
 Route::get('/admin/enquiryform',[AdminController::class,'enquiryform']);
+Route::get('/admin/leads/export',[AdminController::class,'exportleads']);
 
 
 //Frontend

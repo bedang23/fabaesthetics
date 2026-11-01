@@ -219,7 +219,7 @@ class FrontendController extends Controller
 
         // Save to database
         // Forms::create($formData);
-        DB::table('forms')->insert($formData);
+        DB::table('forms')->insert($formData + ['created_at' => now(), 'updated_at' => now()]);
 
 
 

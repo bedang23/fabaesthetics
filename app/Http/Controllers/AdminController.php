@@ -87,7 +87,9 @@ class AdminController extends Controller
     public function enquiryform(){
         if (session::has('user')){
             $enquiries = DB::table('forms')->orderByDesc('id')->get();
-            return view('admin/enquiry', compact('enquiries'));
+            $months = $this->leadMonths($enquiries);
+            $source = 'forms';
+            return view('admin/enquiry', compact('enquiries', 'months', 'source'));
         } else {
             return view('admin/login');
         }
@@ -97,10 +99,68 @@ class AdminController extends Controller
     public function contact(){
         if (session::has('user')){
             $contacts = DB::table('contacts')->orderByDesc('id')->get();
-            return view('admin/contact', compact('contacts'));
+            $months = $this->leadMonths($contacts);
+            $source = 'contacts';
+            return view('admin/contact', compact('contacts', 'months', 'source'));
         } else {
             return view('admin/login');
         }
+    }
+
+    // Distinct months (newest first) that have leads, as ['2026-10' => 'October 2026']
+    private function leadMonths($rows)
+    {
+        return collect($rows)
+            ->filter(fn ($r) => !empty($r->created_at))
+            ->map(fn ($r) => \Carbon\Carbon::parse($r->created_at)->format('Y-m'))
+            ->unique()
+            ->sortDesc()
+            ->mapWithKeys(fn ($m) => [$m => \Carbon\Carbon::createFromFormat('Y-m-d', $m . '-01')->format('F Y')])
+            ->all();
+    }
+
+    // Download contact / landing-page leads as an Excel file, for one month or all time
+    public function exportleads(Request $request){
+        if (!session::has('user')){
+            return view('admin/login');
+        }
+
+        $tables = ['contacts' => 'Contact Enquiries', 'forms' => 'Landing Page Enquiries'];
+        $source = $request->query('source');
+        if (!isset($tables[$source])) {
+            abort(404);
+        }
+
+        $month = (string) $request->query('month', 'all');
+        $query = DB::table($source)->orderBy('id');
+        if ($month !== 'all') {
+            if (!preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $month)) {
+                abort(404);
+            }
+            $start = \Carbon\Carbon::createFromFormat('Y-m-d', $month . '-01')->startOfDay();
+            $query->whereBetween('created_at', [$start, $start->copy()->endOfMonth()]);
+        }
+
+        $rows = [['#', 'Date', 'Name', 'Email', 'Phone', 'Message']];
+        foreach ($query->get() as $lead) {
+            $rows[] = [
+                $lead->id,
+                $lead->created_at ? \Carbon\Carbon::parse($lead->created_at)->format('d M Y, g:i A') : '',
+                $lead->name,
+                $lead->email,
+                $lead->phone,
+                $lead->message,
+            ];
+        }
+
+        $label = $month === 'all' ? 'all' : \Carbon\Carbon::createFromFormat('Y-m-d', $month . '-01')->format('M-Y');
+        $filename = Str::slug($tables[$source]) . '-' . strtolower($label) . '.xlsx';
+
+        return response(\App\Support\SimpleXlsx::build($rows, [7, 20, 24, 30, 16, 70], $tables[$source]), 200, [
+            'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'Content-Disposition' => 'attachment; filename="' . $filename . '"',
+            'Cache-Control' => 'no-store',
+        ]);
     }
 
 
