@@ -56,6 +56,9 @@
     .fab-actions .btn{ margin:2px; }
     .form-text-help{ font-size:.82rem; color:#9a8a8f; }
     .required-star{ color:#b3123a; }
+    .site-hidden-bar{ position:fixed; z-index:1040; top:57px; left:0; right:0; padding:6px 16px; background:#c0392b; color:#fff; text-align:center; font-size:.9rem; }
+    .site-hidden-bar a{ color:#fff; text-decoration:underline; margin-left:6px; }
+    body:has(.site-hidden-bar) .content-wrapper{ padding-top:34px; }
   </style>
 </head>
 <body class="hold-transition sidebar-mini layout-fixed layout-navbar-fixed layout-footer-fixed">
@@ -72,7 +75,7 @@
       </li> -->
     </ul>
     <div>
-      <img src="" alt="Fab Aesthetics" width="150px" class="img-responsive">
+      <img src="{{ asset('assets/images/logo.png') }}" alt="Fab Aesthetics" width="150px" class="img-responsive">
     </div>
 
     <!-- Right navbar links -->
@@ -88,6 +91,12 @@
     </ul>
   </nav>
   <!-- /.navbar -->
+  @if(\App\Support\SiteSettings::siteNoindex())
+    <div class="site-hidden-bar">
+      <i class="fas fa-exclamation-triangle"></i> The whole website is hidden from Google.
+      <a href="{{ url('admin/seo') }}">Change in SEO Dashboard</a>
+    </div>
+  @endif
 
   <!-- Main Sidebar Container -->
   <aside class="main-sidebar sidebar-dark-primary elevation-5">
@@ -149,6 +158,18 @@
               <p>
                Blogs
               </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="{{url('/admin/seo')}}" class="nav-link {{ Request::is('admin/seo') || Request::is('admin/seo/pages*') ? 'active' : '' }}">
+              <i class="nav-icon fas fa-search"></i>
+              <p>SEO: Dashboard</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="{{url('/admin/seo/redirects')}}" class="nav-link {{ Request::is('admin/seo/redirects') ? 'active' : '' }}">
+              <i class="nav-icon fas fa-random"></i>
+              <p>SEO: Redirects</p>
             </a>
           </li>
         </ul>

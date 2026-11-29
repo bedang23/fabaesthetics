@@ -57,7 +57,9 @@
                               data-email="{{ e($contact->email) }}"
                               data-phone="{{ e($contact->phone) }}"
                               data-date="{{ isset($contact->created_at) ? \Carbon\Carbon::parse($contact->created_at)->format('M d, Y g:i A') : '—' }}"
-                              data-message="{{ e($contact->message) }}">
+                              data-message="{{ e($contact->message) }}"
+                              data-treatment="{{ e($contact->treatment ?? '') }}"
+                              data-source="{{ e(collect([$contact->utm_source ?? null, $contact->utm_medium ?? null, $contact->utm_campaign ?? null])->filter()->implode(' / ') . (!empty($contact->page_url) ? '  ·  ' . $contact->page_url : '')) }}">
                               <i class="fas fa-eye"></i>
                             </button>
                           </td>

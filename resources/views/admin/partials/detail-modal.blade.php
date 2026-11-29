@@ -12,6 +12,8 @@
           <dt class="col-sm-3 text-muted">Email</dt>   <dd class="col-sm-9"><a id="dm-email" href="#">—</a></dd>
           <dt class="col-sm-3 text-muted">Phone</dt>   <dd class="col-sm-9"><a id="dm-phone" href="#">—</a></dd>
           <dt class="col-sm-3 text-muted">Date</dt>    <dd class="col-sm-9" id="dm-date">—</dd>
+          <dt class="col-sm-3 text-muted">Treatment</dt> <dd class="col-sm-9" id="dm-treatment">—</dd>
+          <dt class="col-sm-3 text-muted">Source</dt>  <dd class="col-sm-9" id="dm-source" style="word-break:break-all;">—</dd>
           <dt class="col-sm-3 text-muted">Message</dt> <dd class="col-sm-9" id="dm-message" style="white-space:pre-wrap;word-break:break-word;">—</dd>
         </dl>
       </div>
@@ -33,6 +35,8 @@
       $('#dm-phone').text(ph || '—').attr('href', ph ? 'tel:' + ph : '#');
       $('#dm-date').text(b.data('date') || '—');
       $('#dm-message').text(b.data('message') || '—');
+      $('#dm-treatment').text(b.data('treatment') || '—');
+      $('#dm-source').text(b.data('source') || '—');
     });
   });
 </script>

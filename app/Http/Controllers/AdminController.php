@@ -11,6 +11,9 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Schema;
+use App\Support\Img;
+use App\Support\Compliance;
 use Auth;
 
 
@@ -32,6 +35,7 @@ class AdminController extends Controller
             $password =$request['password'];
             $admin = Admin::doLogin($username , $password);
             if(!empty($admin)){
+                $request->session()->regenerate(); // new session id after login (prevents session fixation)
                 $session = session()->put('user',$username);
                 $sessionuser = session()->put('userdata',$admin);
                 $value=session()->get('user');
@@ -141,7 +145,7 @@ class AdminController extends Controller
             $query->whereBetween('created_at', [$start, $start->copy()->endOfMonth()]);
         }
 
-        $rows = [['#', 'Date', 'Name', 'Email', 'Phone', 'Message']];
+        $rows = [['#', 'Date', 'Name', 'Email', 'Phone', 'Treatment', 'Message', 'Page', 'UTM Source', 'UTM Medium', 'UTM Campaign']];
         foreach ($query->get() as $lead) {
             $rows[] = [
                 $lead->id,
@@ -149,14 +153,19 @@ class AdminController extends Controller
                 $lead->name,
                 $lead->email,
                 $lead->phone,
+                $lead->treatment ?? '',
                 $lead->message,
+                $lead->page_url ?? '',
+                $lead->utm_source ?? '',
+                $lead->utm_medium ?? '',
+                $lead->utm_campaign ?? '',
             ];
         }
 
         $label = $month === 'all' ? 'all' : \Carbon\Carbon::createFromFormat('Y-m-d', $month . '-01')->format('M-Y');
         $filename = Str::slug($tables[$source]) . '-' . strtolower($label) . '.xlsx';
 
-        return response(\App\Support\SimpleXlsx::build($rows, [7, 20, 24, 30, 16, 70], $tables[$source]), 200, [
+        return response(\App\Support\SimpleXlsx::build($rows, [7, 20, 24, 30, 16, 24, 60, 40, 14, 14, 20], $tables[$source]), 200, [
             'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
             'Content-Disposition' => 'attachment; filename="' . $filename . '"',
             'Cache-Control' => 'no-store',
@@ -165,6 +174,82 @@ class AdminController extends Controller
 
 
 
+
+
+    /** Drug brand names are not allowed anywhere on the site (config/compliance.php). */
+    private function complianceError(Request $request): ?string
+    {
+        return Compliance::error([
+            'title' => $request->input('title'),
+            'URL' => $request->input('slug'),
+            'content' => $request->input('content'),
+            'SEO title' => $request->input('seo_title'),
+            'meta description' => $request->input('seo_description'),
+            'summary' => $request->input('excerpt'),
+            'focus keyword' => $request->input('focus_keyword'),
+            'image alt text' => $request->input('image_alt'),
+            'FAQs' => array_merge((array) $request->input('faq_q', []), (array) $request->input('faq_a', [])),
+            'image file name' => $request->hasFile('featured_image') ? $request->file('featured_image')->getClientOriginalName() : null,
+        ]);
+    }
+
+    /**
+     * Shared field mapping for services and blogs, including the SEO fields.
+     * Slugs are normalised so URLs are always clean (lowercase-hyphenated).
+     */
+    private function fillContent($record, Request $request, string $type): void
+    {
+        $record->title = $request->input('title');
+        $record->slug = Str::slug($request->input('slug') ?: $request->input('title'));
+        $record->category = $request->input('category');
+        $record->content = $request->input('content');
+        // Empty = use the built-in default; stored as '' because the live MySQL columns are NOT NULL
+        $record->seo_title = (string) $request->input('seo_title', '');
+        $record->seo_description = (string) $request->input('seo_description', '');
+
+        if ($request->hasFile('featured_image')) {
+            $imageName = time() . '.' . $request->featured_image->extension();
+            $record->featured_image = str_replace('\\', '/', $request->featured_image->move('images', $imageName));
+        }
+
+        if (!Schema::hasColumn($record->getTable(), 'faqs')) return; // migration not run yet
+
+        $record->excerpt = $request->input('excerpt');
+        $record->focus_keyword = $request->input('focus_keyword');
+        $record->image_alt = $request->input('image_alt');
+        $record->canonical_url = $request->input('canonical_url') ?: null;
+        $record->noindex = !$request->boolean('indexed'); // switch reads "Show in Google"
+
+        if (Schema::hasColumn($record->getTable(), 'og_image')) {
+            if ($request->hasFile('og_image')) {
+                $file = $request->file('og_image');
+                $record->og_image = str_replace('\\', '/', $file->move('images', 'og-' . $type . '-' . time() . '.' . $file->extension()));
+                \App\Support\Img::warm($record->og_image);
+            } elseif ($request->boolean('og_image_remove')) {
+                $record->og_image = null;
+            }
+            // "SEO done": keep the original date while it stays ticked
+            $record->seo_reviewed_at = $request->boolean('seo_done') ? ($record->seo_reviewed_at ?: now()) : null;
+        }
+
+        $faqs = [];
+        foreach ((array) $request->input('faq_q', []) as $i => $q) {
+            $a = $request->input('faq_a.' . $i);
+            if (trim((string) $q) !== '' && trim((string) $a) !== '') {
+                $faqs[] = ['q' => trim($q), 'a' => trim($a)];
+            }
+        }
+        $record->faqs = $faqs ? json_encode($faqs, JSON_UNESCAPED_UNICODE) : null;
+
+        if ($type === 'service') {
+            foreach (['price_from', 'duration', 'sessions', 'downtime'] as $f) {
+                $record->{$f} = $request->input($f);
+            }
+        } else {
+            $record->author_name = $request->input('author_name');
+            $record->reviewed_by = $request->input('reviewed_by');
+        }
+    }
 
     //Service
     public function servicelist()
@@ -194,26 +279,16 @@ class AdminController extends Controller
 
     public function saveservice(Request $request)
     {
-        if ($request->hasFile('featured_image')) {
-            $imageName = time().'.'.$request->featured_image->extension();
-
-            $newRecord = new Service;
-            $newRecord->title = $request->input('title');
-            $newRecord->seo_title = $request->input('seo_title');
-            $newRecord->slug = $request->input('slug');
-            $newRecord->featured_image = str_replace('\\', '/', $request->featured_image->move('images', $imageName));
-            $newRecord->seo_description = $request->input('seo_description');
-            $newRecord->category = $request->input('category');
-            $newRecord->content = $request->input('content');
-
-            $newRecord->save();
-
-            $mesg = "Data saved successfully";
-        } else {
-            $mesg = "No file uploaded"; // Provide a message indicating no file was uploaded
-            return back()->with('mesg', $mesg);
+        if (!session()->has('user')) return view('admin/login');
+        if ($e = $this->complianceError($request)) return back()->withInput()->withErrors(['compliance' => $e]);
+        if (!$request->hasFile('featured_image')) {
+            return back()->withInput()->with('mesg', 'No file uploaded');
         }
-        return redirect('admin/service/list')->with('mesg', $mesg);
+        $record = new Service;
+        $this->fillContent($record, $request, 'service');
+        $record->save();
+        Img::warm($record->featured_image);
+        return redirect('admin/service/list')->with('mesg', 'Data saved successfully');
     }
 
 
@@ -232,38 +307,22 @@ class AdminController extends Controller
 
      public function updateservice(Request $request)
      {
-         $mesg = "";
-
-         $newRecord = Service::find($request->id);
-
-         if (!$newRecord) {
+         if (!session()->has('user')) return view('admin/login');
+        if ($e = $this->complianceError($request)) return back()->withInput()->withErrors(['compliance' => $e]);
+         $record = Service::find($request->id);
+         if (!$record) {
              return redirect('admin/service/list')->with('mesg', 'Record not found!');
          }
-
-         $newRecord->title = $request->input('title');
-         $newRecord->seo_title = $request->input('seo_title');
-         $newRecord->slug = $request->input('slug');
-         $newRecord->seo_description = $request->input('seo_description');
-         $newRecord->category = $request->input('category');
-         $newRecord->content = $request->input('content');
-
-         // Handle featured image upload
-         if ($request->hasFile('featured_image')) {
-             $imageName = time().'.'.$request->featured_image->extension();
-             $imagePath = str_replace('\\', '/', $request->featured_image->move('images', $imageName));
-             $newRecord->featured_image = $imagePath;
-         }
-
-         $newRecord->save();
-
-         $mesg = "Data saved successfully";
-
-         return redirect('admin/service/list')->with('mesg', $mesg);
+         $this->fillContent($record, $request, 'service');
+         $record->save();
+         Img::warm($record->featured_image);
+         return redirect('admin/service/list')->with('mesg', 'Data saved successfully');
      }
 
 
      public function deleteservice(Request $request)
     {
+        if (!session()->has('user')) return view('admin/login');
         $record=Service::where('id', $request['id'])->delete();
         return redirect('admin/service/list')->with('msg', 'Data deleted successfully!');
      }
@@ -299,26 +358,16 @@ class AdminController extends Controller
 
     public function saveblog(Request $request)
     {
-        if ($request->hasFile('featured_image')) {
-            $imageName = time().'.'.$request->featured_image->extension();
-
-            $newRecord = new Blog;
-            $newRecord->title = $request->input('title');
-            $newRecord->seo_title = $request->input('seo_title');
-            $newRecord->slug = $request->input('slug');
-            $newRecord->featured_image = str_replace('\\', '/', $request->featured_image->move('images', $imageName));
-            $newRecord->seo_description = $request->input('seo_description');
-            $newRecord->category = $request->input('category');
-            $newRecord->content = $request->input('content');
-
-            $newRecord->save();
-
-            $mesg = "Data saved successfully";
-        } else {
-            $mesg = "No file uploaded"; // Provide a message indicating no file was uploaded
-            return back()->with('mesg', $mesg);
+        if (!session()->has('user')) return view('admin/login');
+        if ($e = $this->complianceError($request)) return back()->withInput()->withErrors(['compliance' => $e]);
+        if (!$request->hasFile('featured_image')) {
+            return back()->withInput()->with('mesg', 'No file uploaded');
         }
-        return redirect('admin/blog/list')->with('mesg', $mesg);
+        $record = new Blog;
+        $this->fillContent($record, $request, 'blog');
+        $record->save();
+        Img::warm($record->featured_image);
+        return redirect('admin/blog/list')->with('mesg', 'Data saved successfully');
     }
 
 
@@ -337,38 +386,22 @@ class AdminController extends Controller
 
      public function updateblog(Request $request)
      {
-         $mesg = "";
-
-         $newRecord = Blog::find($request->id);
-
-         if (!$newRecord) {
+         if (!session()->has('user')) return view('admin/login');
+        if ($e = $this->complianceError($request)) return back()->withInput()->withErrors(['compliance' => $e]);
+         $record = Blog::find($request->id);
+         if (!$record) {
              return redirect('admin/blog/list')->with('mesg', 'Record not found!');
          }
-
-         $newRecord->title = $request->input('title');
-         $newRecord->seo_title = $request->input('seo_title');
-         $newRecord->slug = $request->input('slug');
-         $newRecord->seo_description = $request->input('seo_description');
-         $newRecord->category = $request->input('category');
-         $newRecord->content = $request->input('content');
-
-         // Handle featured image upload
-         if ($request->hasFile('featured_image')) {
-             $imageName = time().'.'.$request->featured_image->extension();
-             $imagePath = str_replace('\\', '/', $request->featured_image->move('images', $imageName));
-             $newRecord->featured_image = $imagePath;
-         }
-
-         $newRecord->save();
-
-         $mesg = "Data saved successfully";
-
-         return redirect('admin/blog/list')->with('mesg', $mesg);
+         $this->fillContent($record, $request, 'blog');
+         $record->save();
+         Img::warm($record->featured_image);
+         return redirect('admin/blog/list')->with('mesg', 'Data saved successfully');
      }
 
 
      public function deleteblog(Request $request)
     {
+        if (!session()->has('user')) return view('admin/login');
         $record=Blog::where('id', $request['id'])->delete();
         return redirect('admin/blog/list')->with('msg', 'Data deleted successfully!');
      }

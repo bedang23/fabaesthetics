@@ -41,7 +41,7 @@
       </li> -->
     </ul>
     <div>
-      <img src="" alt="Fab Aesthetics" width="150px" class="img-responsive">
+      <img src="{{ asset('assets/images/logo.png') }}" alt="Fab Aesthetics" width="150px" class="img-responsive">
     </div>
 
      <!-- Right navbar links -->

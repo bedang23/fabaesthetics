@@ -12,6 +12,11 @@ class Contacts extends Model
         'name',
         'email',
         'phone',
-        'message'
+        'message',
+        'treatment',
+        'page_url',
+        'utm_source',
+        'utm_medium',
+        'utm_campaign',
     ];
 }

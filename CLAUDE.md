@@ -1,27 +1,100 @@
-# FABAesthetics — project notes for Claude
+# FAB Aesthetics — Design 5/6 ("Atelier", brand edition) — project notes for Claude
 
-Laravel site for the FAB Aesthetics (Dr. Samreen Khan) skin & hair clinic.
+**This is the codebase that goes live** (client approved demo/design-6 on 29 Nov 2026; the /demo folder was removed
+from the server). Built Nov 2026 from a copy of design1 after the client rejected designs 1/2/4 and asked for the
+layout pattern of queensbydrumaira.com plus her handwritten section order: clinic logo → clinic picture → meet the
+founder → clinic pics → Skin Booster / Anti-Wrinkle / Dermal Filler / Thread Lift → "Our services: Skin tightening,
+face lift & beyond". Only this folder matters now; design1–4 are retired (no need to mirror backend changes there).
 
-## Deploy: "push to git and pull to the server"
+- Client's treatment list lives in `config/menu.php` (items with a `slug` link to DB service pages, the rest open the
+  booking pop-up). Parts: `site/parts/menu-grid.blade.php`, `site/parts/book-modal.blade.php`,
+  `site/parts/hero-illustration.blade.php`. Run on port 8105.
+- Look: defaults are now `D5_THEME=brand` + `D5_HERO=illustration` (= design 6) in `config/menu.php`; the old
+  `atelier` theme (espresso & bronze) and `photo` hero still exist behind those switches. Brand theme =
+  `public/d5/css/brand.css` (Deep Blush #671c32, Cashmere #e8a2af, Rich Wood #3f2120, Dust #eac9ba, Olive #797056,
+  Concrete #e2d4d3; Gambetta + Inter self-hosted in `public/d5/fonts/brand`), official logos in `public/d5/img/brand`
+  (per placement in `config/menu.php` → `logos`). Brand assets source: `E:/Project/Fabaesthetics/assets`.
+- "Lumi Naju" in the menu is a best-guess reading of the client's handwriting — confirm the name.
 
-When the user asks to deploy / "push and pull to the server", follow
-**DEPLOYMENT.md**. Short version:
+## SEO index controls (Admin → SEO: Dashboard, `/admin/seo`)
 
-1. Local: `git add -A && git commit -m "..." && git push origin main`
-2. Server: `ssh -p 65002 u885799198@46.202.161.164`, then
-   `cd /home/u885799198/domains/fabaesthetics.in/public_html && git pull origin main`
-3. On the server run `php artisan migrate --force` only if migrations changed,
-   `composer install` only if composer files changed, then
-   `php artisan config:clear && php artisan view:clear`.
+- `app/Support/SeoPages.php` = registry of fixed pages (main pages, treatment groups, blog categories) with built-in
+  default title/description and default index state: pages that existed on the old live site default to **indexed**
+  (so launch keeps their rankings), new pages (groups, blog categories) default to **hidden** until SEO is done.
+- Per-page "Show in Google" switch (seo_pages.noindex null = default; services/blogs.noindex), "SEO done" date
+  (`seo_reviewed_at`), share image (`og_image`) + alt, canonical, focus keyword. New treatments/blogs start hidden.
+- Site-wide switch (`site_settings.site_noindex`, `App\Support\SiteSettings`) — typing HIDE required; red banner in admin.
+- Hidden = `<meta robots noindex, follow>` + `X-Robots-Tag` (`AddRobotsHeader` middleware) + left out of the sitemap.
+  robots.txt never blocks hidden pages (Google must see the noindex). Admin pages always send noindex.
+- Tests: `tests/Feature/SeoIndexControlsTest.php`, `tests/Feature/ComplianceTest.php` (`vendor/bin/phpunit`,
+  DB changes are rolled back).
 
-Never commit `.env` (gitignored). The **server uses MySQL**; **local uses PostgreSQL** —
-do not copy `.env` between them.
+## Medical advertising compliance — NO drug brand names (very important)
+
+The word "Botox" (and Dysport/Xeomin) must never appear on the site (medical council guideline). Use "anti-wrinkle
+injections / treatment". `config/compliance.php` holds the banned list + rewrite rules; the admin refuses to save them
+(`Compliance::error`), the SEO dashboard flags them, and `php artisan content:compliance` scans the DB and every
+rendered page (`--fix` rewrites content, renames slugs and adds 301s). The Botox page is now
+`/services/skin-treatment/anti-wrinkle-treatment` (301 from botox-treatment); the before/after image was cropped
+(caption removed) to `assets/images/before-after/anti-wrinkle.jpg`; original kept in `storage/app/retired-assets`.
+The "Botox Magic" YouTube video and the patient review that named the product were removed from `config/clinic.php`.
+Local content backup from before the rewrite: `storage/app/backups/content-before-compliance-2026-11-29.sql`.
+
+## Go-live checklist (not done yet)
+
+1. Deploy this folder (keep the server `.env` and `public/images`), `composer install --no-dev`.
+2. `php artisan migrate --force` (additive, guarded) → `php artisan content:compliance --fix` (live DB holds the content)
+   → `php artisan images:optimize` → `php artisan config:clear && php artisan view:clear`.
+3. Delete the old static `public/robots.txt` on the server (it would shadow the dynamic `/robots.txt` route).
+4. `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://fabaesthetics.in`.
+5. Crawl every old live URL and confirm 200/301 on the new site; submit `/sitemap.xml` in Search Console.
+
+---
+(Original design1 notes below; paths now use `public/d5/` instead of `public/d1/`.)
+
+# FAB Aesthetics — Design 1 ("Maison") — project notes for Claude
+
+Redesigned Laravel site for the FAB Aesthetics (Dr. Samreen Khan) skin & hair clinic.
+Same backend, database and admin panel as the live site (`E:\Project\Fabaesthetics\Backup\website`),
+with SEO fields added; the public frontend is completely new. A sibling redesign lives in `..\design2`
+and shares the identical backend code (design1–4 are now retired; only design5 is maintained).
 
 ## Local dev
 
-- Run: `php artisan serve` (PHP 8.4).
-- DB: local PostgreSQL 17, database `u885799198_fabaesthetics`. App content tables are
-  created by `database/migrations/2025_02_18_000000_create_app_tables.php`.
-- Site logo: `public/assets/images/logo.png` (referenced by all layouts).
-- Layouts: `resources/views/new-layout.blade.php` (primary) and `layout.blade.php`
-  (used by `/about`, `/new-home`).
+- Run: `php artisan serve --port=8101` (PHP 8.4). `.env` points at local PostgreSQL
+  `u885799198_fabaesthetics` (shared with design2 and the old site).
+- First run / after deploy: `php artisan migrate` (additive, guarded) then `php artisan images:optimize`
+  (pre-builds WebP variants into `public/cache/img`, gitignored).
+
+## Where things are
+
+- Public views: `resources/views/layouts/site.blade.php`, `resources/views/site/*.blade.php`,
+  design parts in `resources/views/site/parts/`, 404 in `resources/views/errors/404.blade.php`.
+- Design assets: `public/d1/css/site.css`, `public/d1/css/fonts.css` (self-hosted fonts in `public/d1/fonts`),
+  `public/d1/js/site.js`. No build step, no CDNs, no jQuery on the public site.
+- Shared (identical in design1/design2):
+  - `config/clinic.php` — NAP, tracking IDs, videos, reviews, before/after, FAQs (single source of truth).
+  - `app/Support/Catalog.php` — groups treatments by concern (hub pages `/services/{group}`); service URLs
+    still use the legacy `category` column so existing rankings are kept.
+  - `app/Support/Seo.php` — titles/meta/canonical/OG + JSON-LD graph (MedicalClinic, Physician, FAQPage,
+    MedicalProcedure, BlogPosting, VideoObject, BreadcrumbList, ItemList).
+  - `app/Support/ContentHtml.php` — cleans CKEditor HTML, first `<h1>` becomes the page H1, TOC ids, FAQ extraction.
+  - `app/Support/Img.php` — responsive WebP `<img>` with width/height (use `Img::tag()` for every image).
+  - `partials/seo|tracking|lead-hidden|conversion|antispam`, `site/sitemap`, admin views & controllers.
+- Admin additions: SEO card + FAQ editor on service/blog forms, `/admin/seo/pages` (static page meta),
+  `/admin/seo/redirects` (301 manager), lead source/UTM in the enquiry modal and Excel export.
+
+## URLs (unchanged from the old site, plus new hubs)
+
+`/`, `/about`, `/contact-us`, `/services`, `/services/{group}`, `/services/{category}/{slug}`, `/blogs`,
+`/blogs/{category}`, `/blogs/{category}/{slug}` (legacy title-style slugs 301 to clean slugs),
+`/landing-page` (Google Ads, noindex), `/form-success`, `/sitemap.xml`, `/robots.txt` (dynamic; blocks
+everything unless APP_URL is the real domain or APP_ENV=production).
+
+## Going live (not done yet)
+
+This folder is not a git repo and is not deployed. To launch it, replace the live site's code with this
+folder's code (keep the server's `.env` and `public/images`), then on the server: `composer install --no-dev`,
+`php artisan migrate --force`, `php artisan images:optimize`, `php artisan config:clear && php artisan view:clear`.
+Set `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://fabaesthetics.in`, and optionally
+`GOOGLE_ADS_CONVERSION_LABEL`. Never commit `.env`; the server uses MySQL, local uses PostgreSQL.

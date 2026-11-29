@@ -1,0 +1,167 @@
+/* ==========================================================================
+   Design 6 — "Brand edition" of Atelier (loaded only when D5_THEME=brand)
+   Follows the client's Brand Guidelines 2026:
+   Deep Blush #671c32 · Cashmere #e8a2af · Rich Wood #3f2120 · Dust #eac9ba · Olive #797056 · Concrete #e2d4d3
+   Primary typeface Gambetta (serif), secondary Inter. Fonts self-hosted in d5/fonts/brand.
+   ========================================================================== */
+@font-face { font-family: 'Gambetta'; src: url('../fonts/brand/gambetta-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Gambetta'; src: url('../fonts/brand/gambetta-400-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Gambetta'; src: url('../fonts/brand/gambetta-500-normal.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Gambetta'; src: url('../fonts/brand/gambetta-500-italic.woff2') format('woff2'); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Gambetta'; src: url('../fonts/brand/gambetta-600-normal.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('../fonts/brand/inter-latin-var.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+:root {
+  --deep-blush: #671c32;
+  --cashmere: #e8a2af;
+  --rich-wood: #3f2120;
+  --dust: #eac9ba;
+  --olive: #797056;
+  --concrete: #e2d4d3;
+
+  --maroon: #671c32;
+  --maroon-700: #521628;
+  --maroon-900: #3f2120;
+  --gold: #797056;
+  --gold-300: #e8a2af;
+  --gold-100: #eac9ba;
+  --ivory: #fbf8f7;
+  --sand: #e2d4d3;
+  --champagne: #eac9ba;
+  --ink: #3f2120;
+  --ink-2: #5b3a37;
+  --muted: #7a6461;
+  --line: #e6d9d7;
+  --espresso: #671c32;
+  --bronze: #671c32;
+  --bronze-700: #521628;
+
+  --serif: 'Gambetta', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --shadow: 0 18px 50px -24px rgba(63, 33, 32, .3);
+  --shadow-sm: 0 6px 20px -12px rgba(63, 33, 32, .28);
+}
+
+body { font: 400 1rem/1.72 var(--sans); background: var(--ivory); }
+h1, h2, h3, h4, h5 { font-weight: 400; letter-spacing: -.015em; }
+.h2 em, .hero-title em, .mission-quote em { font-style: italic; color: var(--deep-blush); }
+.eyebrow { color: var(--olive); letter-spacing: .26em; }
+.eyebrow-light { color: var(--cashmere); }
+::selection { background: var(--deep-blush); color: #fff; }
+:focus-visible { outline-color: var(--cashmere); }
+.field select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23671c32' stroke-width='2' d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--cashmere); box-shadow: 0 0 0 4px rgba(232, 162, 175, .25); }
+
+/* Buttons */
+.btn { font-weight: 500; letter-spacing: .14em; }
+.btn-primary, .btn-gold { box-shadow: 0 12px 26px -14px rgba(103, 28, 50, .65); }
+.hero .btn-gold, .signature .btn-gold, .m-cta .btn-gold, .book .btn-gold {
+  --bg: var(--cashmere); --bd: var(--cashmere); --fg: var(--deep-blush); box-shadow: 0 12px 26px -14px rgba(0, 0, 0, .45); }
+.hero .btn-gold:hover, .signature .btn-gold:hover, .m-cta .btn-gold:hover, .book .btn-gold:hover { --bg: var(--dust); --bd: var(--dust); color: var(--deep-blush); }
+.btn-line { --fg: var(--dust); --bd: rgba(234, 201, 186, .55); }
+.btn-line:hover { --bg: rgba(232, 162, 175, .14); color: #fff; }
+.btn-dark { --bg: var(--deep-blush); --bd: var(--deep-blush); }
+.btn-dark:hover { --bg: var(--rich-wood); --bd: var(--rich-wood); }
+.btn-line-dark { --fg: var(--deep-blush); --bd: var(--deep-blush); }
+.btn-line-dark:hover { --bg: var(--deep-blush); }
+
+/* Top bar, header, footer */
+.topbar { background: var(--rich-wood); color: var(--dust); }
+.site-header { background: rgba(251, 248, 247, .95); }
+.brand img { width: 178px; }
+.mega-col--feature { background: #f3eceb; }
+.site-footer { background: var(--rich-wood); color: rgba(234, 201, 186, .82); }
+.footer-logo { filter: none; opacity: 1; width: 230px; }
+.footer-title { color: var(--cashmere); }
+
+/* Hero (Deep Blush panel + illustrated reception) */
+.hero { background: var(--deep-blush); color: var(--dust); }
+.hero-panel { background: radial-gradient(520px 380px at 20% 12%, rgba(232, 162, 175, .22), transparent 70%), radial-gradient(520px 380px at 90% 100%, rgba(63, 33, 32, .5), transparent 70%), var(--deep-blush); }
+.hero-panel::after { border-color: rgba(232, 162, 175, .28); }
+.hero-logo { width: min(250px, 58%); }
+.hero-rule { color: var(--cashmere); }
+.hero-rule::before, .hero-rule::after { background: linear-gradient(90deg, transparent, rgba(232, 162, 175, .65)); }
+.hero-title { color: #fbeee9; font-weight: 400; }
+.hero-title em { color: var(--cashmere); }
+.hero-sub { color: rgba(251, 238, 233, .86); }
+.hero-pill { background: rgba(63, 33, 32, .35); border-color: rgba(232, 162, 175, .38); color: var(--cashmere); }
+.hero-pill i { color: var(--dust); }
+.hero-media, .hero-media--art { background: #4c1527; }
+.hero-media--art::after { background: linear-gradient(90deg, rgba(76, 21, 39, .5), transparent 18%), linear-gradient(0deg, rgba(63, 33, 32, .35), transparent 22%); }
+.hero-caption { background: rgba(63, 33, 32, .72); border-color: rgba(232, 162, 175, .32); color: var(--dust); }
+.hero-caption small, .hero-caption .i { color: var(--cashmere); }
+.hero-caption:hover { border-color: var(--cashmere); color: #fff; }
+
+/* Concern bar */
+.concern-bar { background: var(--rich-wood); border-color: rgba(232, 162, 175, .22); }
+.concern-bar li + li { border-left-color: rgba(234, 201, 186, .14); }
+.concern-bar a { color: var(--dust); }
+.concern-bar a:hover { background: rgba(232, 162, 175, .12); color: #fff; }
+.concern-ico { border-color: rgba(232, 162, 175, .45); }
+.concern-ico .i { color: var(--cashmere); }
+@media (max-width: 1020px) { .concern-bar li:nth-child(n+4) { border-top-color: rgba(234, 201, 186, .14); } }
+
+/* Founder */
+.founder-frame { background: var(--dust); }
+.founder-media::before { border-color: var(--cashmere); }
+.founder-badge { background: var(--deep-blush); color: var(--dust); }
+.founder-badge strong { color: var(--cashmere); }
+.founder-role { color: var(--deep-blush); }
+.founder-lead { border-left-color: var(--cashmere); }
+.founder-creds .i { color: var(--deep-blush); }
+
+/* Clinic */
+.clinic { background: var(--concrete); }
+.clinic-mosaic figure { background: var(--dust); }
+.clinic-mosaic figcaption { background: rgba(103, 28, 50, .86); color: #fbeee9; }
+
+/* Signature treatments */
+.signature { background: var(--deep-blush); color: var(--dust); }
+.signature .h2 { color: #fbeee9; }
+.sig-card { background: #57172a; border-color: rgba(232, 162, 175, .18); }
+.sig-card:hover { border-color: rgba(232, 162, 175, .55); }
+.sig-media { background: var(--rich-wood); }
+.sig-tag { color: var(--cashmere); }
+.sig-title { color: #fbeee9; }
+.sig-body > p:not(.sig-tag) { color: rgba(251, 238, 233, .8); }
+.signature .m-link { color: var(--cashmere); }
+.signature .m-link--book { color: #fff; }
+
+/* Mission — Cashmere band, as in the brand book's pink pages */
+.mission { background: var(--cashmere); color: var(--deep-blush); }
+.mission::before { border-color: rgba(103, 28, 50, .18); }
+.mission-quote { font-weight: 400; }
+.mission-quote em { color: var(--deep-blush); }
+.mission-stats > div + div { border-left-color: rgba(103, 28, 50, .25); }
+.mission-stats dt { color: var(--rich-wood); }
+
+/* Services menu */
+.chip:hover { border-color: var(--deep-blush); color: var(--deep-blush); }
+.chip.is-active { background: var(--deep-blush); border-color: var(--deep-blush); }
+.chip span { background: var(--concrete); }
+.chip.is-active span { color: var(--cashmere); }
+.m-card:hover, .m-card:target { border-color: var(--cashmere); }
+.m-card::before { background: linear-gradient(90deg, var(--deep-blush), var(--cashmere)); }
+.m-card-ico { background: #f3eceb; color: var(--deep-blush); }
+.m-card-cat { color: var(--olive); }
+.m-link { color: var(--deep-blush); }
+.m-link--book { color: var(--rich-wood); }
+.m-cta { background: radial-gradient(380px 200px at 0% 0%, rgba(232, 162, 175, .3), transparent 70%), var(--deep-blush); }
+.sig-strip a .i { color: var(--deep-blush); }
+
+/* Celebrities, reviews, booking band, page header, modal */
+.celebs { background: var(--dust); }
+.celeb { border-color: var(--cashmere); background: #f3e0d6; }
+.celeb figcaption { color: var(--deep-blush); }
+.rating-card { background: var(--deep-blush); }
+.quote-mark { color: var(--concrete); }
+.book { background: linear-gradient(135deg, var(--rich-wood), var(--deep-blush) 62%, #7a2540); }
+.book::after { border-color: rgba(232, 162, 175, .25); }
+.book-copy > p { color: var(--dust); }
+.book-contact .i { background: rgba(232, 162, 175, .15); color: var(--cashmere); }
+.book-contact small { color: var(--cashmere); }
+.page-header { background: radial-gradient(700px 300px at 85% 0%, rgba(232, 162, 175, .28), transparent 70%), #f1e8e7; }
+.book-modal::backdrop { background: rgba(63, 33, 32, .62); }
+.book-modal-side { background: radial-gradient(300px 220px at 30% 10%, rgba(232, 162, 175, .25), transparent 70%), var(--deep-blush); color: var(--dust); }
+.book-modal-side img { width: 170px; }
+.book-modal-side a { color: var(--cashmere); }

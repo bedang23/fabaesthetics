@@ -47,6 +47,7 @@
                 </div>
               </div>
             </div>
+            @include('admin.partials.faq-editor', ['record' => $edit_article_details])
           </div>
 
           <div class="col-lg-4">
@@ -72,19 +73,7 @@
                 </div>
               </div>
             </div>
-            <div class="card">
-              <div class="card-header"><h3 class="card-title mb-0">SEO</h3></div>
-              <div class="card-body">
-                <div class="form-group">
-                  <label>SEO Title</label>
-                  <input type="text" name="seo_title" id="seo_title" value="{{$edit_article_details->seo_title}}" class="form-control">
-                </div>
-                <div class="form-group">
-                  <label>SEO Description</label>
-                  <textarea class="form-control" name="seo_description" id="seo_description" rows="3">{{$edit_article_details->seo_description}}</textarea>
-                </div>
-              </div>
-            </div>
+            @include('admin.partials.seo-fields', ['record' => $edit_article_details, 'type' => 'service'])
           </div>
         </div>
 
