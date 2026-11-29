@@ -37,8 +37,10 @@ git pull origin main
 **3. Post-pull steps on the server — only when relevant:**
 
 ```bash
-# only if composer.json / composer.lock changed (vendor/ is gitignored):
-composer install --no-dev --optimize-autoloader
+# only if composer.json / composer.lock changed (vendor/ is gitignored).
+# NOTE: the server vendor/ includes dev packages - do NOT use --no-dev with dump-autoload
+# (breaks package discovery: "Class Laravel\Sail\SailServiceProvider not found").
+composer install --optimize-autoloader
 
 # only if new files were added under database/migrations:
 php artisan migrate --force
@@ -47,7 +49,13 @@ php artisan migrate --force
 php artisan config:clear
 php artisan view:clear
 php artisan cache:clear
+
+# after content changes: must report "Clean" (no banned drug brand names, see config/compliance.php)
+php artisan content:compliance
 ```
+
+Web requests run on **PHP 8.1** (alt-php81, set in the root `.htaccess`); CLI is 8.2. Keep code
+PHP 8.1-compatible: `/opt/alt/php81/usr/bin/php -l <file>` on the server.
 
 For a plain change to Blade views, JS/CSS, or images, step 2 alone is enough
 (optionally `php artisan view:clear`).

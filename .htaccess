@@ -1,9 +1,9 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # Redirect www to non-www
+    # Redirect www to non-www (straight to https, one hop)
     RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
-    RewriteRule ^(.*)$ http://%1/$1 [R=301,L]
+    RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
 
     # Redirect HTTP to HTTPS
     RewriteCond %{HTTPS} !=on

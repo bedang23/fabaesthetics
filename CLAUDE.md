@@ -1,7 +1,6 @@
 # FAB Aesthetics — Design 5/6 ("Atelier", brand edition) — project notes for Claude
 
-**This is the codebase that goes live** (client approved demo/design-6 on 29 Nov 2026; the /demo folder was removed
-from the server). Built Nov 2026 from a copy of design1 after the client rejected designs 1/2/4 and asked for the
+**This is the live codebase** (client approved demo/design-6 and it went live on 29 Nov 2026). Built Nov 2026 from a copy of design1 after the client rejected designs 1/2/4 and asked for the
 layout pattern of queensbydrumaira.com plus her handwritten section order: clinic logo → clinic picture → meet the
 founder → clinic pics → Skin Booster / Anti-Wrinkle / Dermal Filler / Thread Lift → "Our services: Skin tightening,
 face lift & beyond". Only this folder matters now; design1–4 are retired (no need to mirror backend changes there).
@@ -40,14 +39,25 @@ rendered page (`--fix` rewrites content, renames slugs and adds 301s). The Botox
 The "Botox Magic" YouTube video and the patient review that named the product were removed from `config/clinic.php`.
 Local content backup from before the rewrite: `storage/app/backups/content-before-compliance-2026-11-29.sql`.
 
-## Go-live checklist (not done yet)
+## Live since 29 Nov 2026 — deploying changes
 
-1. Deploy this folder (keep the server `.env` and `public/images`), `composer install --no-dev`.
-2. `php artisan migrate --force` (additive, guarded) → `php artisan content:compliance --fix` (live DB holds the content)
-   → `php artisan images:optimize` → `php artisan config:clear && php artisan view:clear`.
-3. Delete the old static `public/robots.txt` on the server (it would shadow the dynamic `/robots.txt` route).
-4. `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://fabaesthetics.in`.
-5. Crawl every old live URL and confirm 200/301 on the new site; submit `/sitemap.xml` in Search Console.
+Deploys go through git (see DEPLOYMENT.md): commit to `main` of `bedang23/fabaesthetics`, then `git pull` on the server.
+The local clone is `E:\Project\Fabaesthetics\Backup\website` (`git config core.longpaths true` is needed on Windows:
+ckfinder has very long thumbnail paths). `E:\Project\Fabaesthetics\new\design5` was the working folder for the redesign
+(not a repo; its `vendor/` and `composer.lock` were built on PHP 8.4 — never commit that lock).
+
+Server gotchas learned at launch:
+- Web PHP is **8.1** (alt-php81 handler in the root `.htaccess`), CLI is 8.2 — keep code 8.1-compatible
+  (`/opt/alt/php81/usr/bin/php -l` on the server to lint).
+- `vendor/` on the server includes dev packages: run `composer dump-autoload -o`, **not** `--no-dev`
+  (that breaks package discovery: "Class Laravel\Sail\SailServiceProvider not found").
+- The live MySQL `services`/`blogs` columns `seo_title`/`seo_description` are NOT NULL (empty = default, stored as '').
+- `php artisan tinker` fails on the server (PsySH runtime dir); use a small PHP script that boots the app instead.
+- Backups from launch day are in `~/backups` on the server (DB dump, code tarball, old `.env`, previous commit
+  `1448fc5`) and the DB dump also in `E:\Project\Fabaesthetics\Backup\live-db`. Rollback: `git reset --hard 1448fc5`
+  on the server + restore the DB dump.
+
+After content changes: `php artisan content:compliance` (must report "Clean").
 
 ---
 (Original design1 notes below; paths now use `public/d5/` instead of `public/d1/`.)
