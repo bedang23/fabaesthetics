@@ -18,5 +18,7 @@ class Contacts extends Model
         'utm_source',
         'utm_medium',
         'utm_campaign',
+        'status',
+        'notes',
     ];
 }

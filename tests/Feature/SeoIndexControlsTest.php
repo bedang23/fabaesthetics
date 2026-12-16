@@ -90,7 +90,7 @@ class SeoIndexControlsTest extends TestCase
 
     public function test_admin_screens_render_and_require_login(): void
     {
-        $this->get('/admin/seo')->assertSee('login', false);
+        $this->get('/admin/seo')->assertRedirect('/admin');
         $this->admin()->get('/admin/seo')->assertOk()->assertSee('SEO Dashboard')->assertSee('Treatment groups');
         $this->admin()->get('/admin/seo/pages/home')->assertOk()->assertSee('Show in Google');
         $this->admin()->get('/admin/seo/pages/nope')->assertNotFound();

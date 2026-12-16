@@ -72,16 +72,23 @@ class AdminController extends Controller
         {
             $monthStart = now()->startOfMonth();
             $count = fn ($table, $from = null) => DB::table($table)->when($from, fn ($q) => $q->where('created_at', '>=', $from))->count();
+            $hasStatus = \App\Support\Leads::hasStatus('contacts') && \App\Support\Leads::hasStatus('forms');
+            $awaiting = $hasStatus ? DB::table('contacts')->where('status', 'new')->count() + DB::table('forms')->where('status', 'new')->count() : 0;
+            $booked = $hasStatus ? DB::table('contacts')->where('status', 'booked')->where('status_changed_at', '>=', $monthStart)->count()
+                                 + DB::table('forms')->where('status', 'booked')->where('status_changed_at', '>=', $monthStart)->count() : 0;
             $stats = [
+                ['label' => 'New, awaiting reply', 'value' => $awaiting, 'sub' => 'Contact + landing page', 'icon' => 'fa-bell', 'url' => url('admin/contact?status=new'), 'hot' => $awaiting > 0],
                 ['label' => 'Contact enquiries this month', 'value' => $count('contacts', $monthStart), 'sub' => number_format($count('contacts')) . ' in total', 'icon' => 'fa-address-card', 'url' => url('admin/contact')],
                 ['label' => 'Landing page enquiries this month', 'value' => $count('forms', $monthStart), 'sub' => number_format($count('forms')) . ' in total', 'icon' => 'fa-bullhorn', 'url' => url('admin/enquiryform')],
-                ['label' => 'Treatments', 'value' => $count('services'), 'sub' => 'Services pages', 'icon' => 'fa-th-list', 'url' => url('admin/service/list')],
-                ['label' => 'Blog posts', 'value' => $count('blogs'), 'sub' => 'Published articles', 'icon' => 'fa-newspaper', 'url' => url('admin/blog/list')],
+                ['label' => 'Booked this month', 'value' => $booked, 'sub' => 'Enquiries marked Booked', 'icon' => 'fa-calendar-check', 'url' => url('admin/contact?status=booked')],
             ];
-            // Latest enquiries from both forms, newest first
-            $pick = fn ($table, $kind) => DB::table($table)->orderByDesc('id')->limit(8)->get()->map(fn ($r) => (object) [
-                'kind' => $kind, 'name' => $r->name, 'phone' => $r->phone, 'email' => $r->email, 'message' => $r->message,
+            // Latest enquiries from both forms (spam excluded), newest first
+            $pick = fn ($table, $kind) => DB::table($table)
+                ->when($hasStatus, fn ($q) => $q->where(fn ($w) => $w->whereNull('status')->orWhere('status', '!=', 'spam')))
+                ->orderByDesc('id')->limit(8)->get()->map(fn ($r) => (object) [
+                'kind' => $kind, 'source' => $table, 'name' => $r->name, 'phone' => $r->phone, 'email' => $r->email, 'message' => $r->message,
                 'treatment' => $r->treatment ?? null, 'created_at' => $r->created_at, 'id' => $r->id,
+                'status' => $r->status ?? null, 'notes' => $r->notes ?? null,
                 'utm_source' => $r->utm_source ?? null, 'utm_medium' => $r->utm_medium ?? null, 'utm_campaign' => $r->utm_campaign ?? null, 'page_url' => $r->page_url ?? null,
             ]);
             $latest = $pick('contacts', 'Contact')->concat($pick('forms', 'Landing page'))
@@ -103,41 +110,6 @@ class AdminController extends Controller
         }
     }
 
-
-    public function enquiryform(){
-        if (session::has('user')){
-            $enquiries = DB::table('forms')->orderByDesc('id')->get();
-            $months = $this->leadMonths($enquiries);
-            $source = 'forms';
-            return view('admin/enquiry', compact('enquiries', 'months', 'source'));
-        } else {
-            return view('admin/login');
-        }
-    }
-
-
-    public function contact(){
-        if (session::has('user')){
-            $contacts = DB::table('contacts')->orderByDesc('id')->get();
-            $months = $this->leadMonths($contacts);
-            $source = 'contacts';
-            return view('admin/contact', compact('contacts', 'months', 'source'));
-        } else {
-            return view('admin/login');
-        }
-    }
-
-    // Distinct months (newest first) that have leads, as ['2026-10' => 'October 2026']
-    private function leadMonths($rows)
-    {
-        return collect($rows)
-            ->filter(fn ($r) => !empty($r->created_at))
-            ->map(fn ($r) => \Carbon\Carbon::parse($r->created_at)->format('Y-m'))
-            ->unique()
-            ->sortDesc()
-            ->mapWithKeys(fn ($m) => [$m => \Carbon\Carbon::createFromFormat('Y-m-d', $m . '-01')->format('F Y')])
-            ->all();
-    }
 
     // Download contact / landing-page leads as an Excel file, for one month or all time
     public function exportleads(Request $request){
@@ -161,7 +133,7 @@ class AdminController extends Controller
             $query->whereBetween('created_at', [$start, $start->copy()->endOfMonth()]);
         }
 
-        $rows = [['#', 'Date', 'Name', 'Email', 'Phone', 'Treatment', 'Message', 'Page', 'UTM Source', 'UTM Medium', 'UTM Campaign']];
+        $rows = [['#', 'Date', 'Name', 'Email', 'Phone', 'Status', 'Notes', 'Treatment', 'Message', 'Page', 'UTM Source', 'UTM Medium', 'UTM Campaign']];
         foreach ($query->get() as $lead) {
             $rows[] = [
                 $lead->id,
@@ -169,6 +141,8 @@ class AdminController extends Controller
                 $lead->name,
                 $lead->email,
                 $lead->phone,
+                \App\Support\Leads::label($lead->status ?? null),
+                $lead->notes ?? '',
                 $lead->treatment ?? '',
                 $lead->message,
                 $lead->page_url ?? '',
@@ -181,7 +155,7 @@ class AdminController extends Controller
         $label = $month === 'all' ? 'all' : \Carbon\Carbon::createFromFormat('Y-m-d', $month . '-01')->format('M-Y');
         $filename = Str::slug($tables[$source]) . '-' . strtolower($label) . '.xlsx';
 
-        return response(\App\Support\SimpleXlsx::build($rows, [7, 20, 24, 30, 16, 24, 60, 40, 14, 14, 20], $tables[$source]), 200, [
+        return response(\App\Support\SimpleXlsx::build($rows, [7, 20, 24, 30, 16, 14, 40, 24, 60, 40, 14, 14, 20], $tables[$source]), 200, [
             'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
             'Content-Disposition' => 'attachment; filename="' . $filename . '"',
             'Cache-Control' => 'no-store',

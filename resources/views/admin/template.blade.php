@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
 
-  <title>Admin | Dashboard</title>
+  <title>Admin | Fab Aesthetics</title>
   @include('partials.favicons')
 
   <!-- Font Awesome Icons -->
@@ -84,6 +85,53 @@
       .fab-leads .fab-date{ white-space:normal; }
       .fab-leads .fab-view-btn{ padding:.25rem .45rem; }
     }
+    .fab-stat.is-hot{ border:1px solid var(--fab); }
+    .fab-stat.is-hot .fab-stat-ico{ background:var(--fab); color:#fff; }
+    .fab-nodate{ color:#8a6d3b; font-weight:600; font-size:.85rem; }
+    .fab-range{ font-size:.78rem; line-height:1.3; margin-top:2px; }
+    .fab-lead-line{ font-size:.85rem; margin-top:2px; }
+    .fab-leads tr.is-new .fab-lead-name{ font-weight:700; }
+    /* sidebar */
+    .fab-brand-mark{ width:30px; height:auto; max-height:40px; margin-left:.6rem; margin-right:.6rem; opacity:1; box-shadow:none!important; }
+    .nav-sidebar .nav-header{ color:rgba(255,255,255,.45); font-size:.72rem; letter-spacing:.08em; padding:.9rem 1rem .35rem; }
+    .fab-new-badge{ background:#e8a2af; color:#3a0f1c; font-weight:700; }
+    /* status tabs */
+    .fab-tabs{ display:flex; flex-wrap:wrap; gap:6px; padding:12px 20px 0; border-bottom:1px solid #eee; }
+    .fab-tab{ padding:7px 12px; border-radius:8px 8px 0 0; color:#6b5b60; font-weight:600; font-size:.88rem; border-bottom:2px solid transparent; }
+    .fab-tab:hover{ color:var(--fab); text-decoration:none; background:var(--fab-soft); }
+    .fab-tab.active{ color:var(--fab); border-bottom-color:var(--fab); background:var(--fab-soft); }
+    .fab-tab-count{ display:inline-block; min-width:22px; padding:0 6px; margin-left:4px; border-radius:999px; background:#eee; color:#555; font-size:.75rem; text-align:center; }
+    .fab-tab.has-new .fab-tab-count{ background:var(--fab); color:#fff; }
+    /* status pills */
+    .fab-status{ display:inline-block; padding:2px 10px; border-radius:999px; font-size:.76rem; font-weight:700; white-space:nowrap; }
+    .st-new{ background:#671b32; color:#fff; }
+    .st-contacted{ background:#fff3cd; color:#7a5a00; }
+    .st-booked{ background:#d4edda; color:#155724; }
+    .st-closed{ background:#e9ecef; color:#555; }
+    .st-spam{ background:#f8d7da; color:#842029; }
+    .st-none{ background:transparent; color:#9a8a8f; border:1px dashed #d8cdd0; font-weight:600; }
+    .fab-note-ico{ color:#c9a227; margin-left:4px; }
+    .fab-leads tr.is-new .fab-lead-name::before{ content:''; display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--fab); margin-right:6px; vertical-align:middle; }
+    .fab-check-col{ width:34px; text-align:center; }
+    .fab-check-col input{ width:16px; height:16px; cursor:pointer; vertical-align:middle; }
+    .fab-note{ background:#fbf6ec; border:1px solid #f0e2c4; color:#6b5520; border-radius:8px; padding:8px 12px; font-size:.86rem; margin-bottom:12px; }
+    .fab-bulk{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; background:var(--fab-soft); border:1px solid #ecdfe2; border-radius:8px; padding:8px 12px; margin-bottom:12px; }
+    .fab-bulk[hidden]{ display:none; }
+    .fab-bulk select{ width:auto; }
+    /* enquiry popup */
+    .fab-quick .btn{ margin-right:6px; margin-bottom:4px; }
+    .fab-manage{ margin-top:14px; padding-top:14px; border-top:1px solid #eee; }
+    .fab-manage label{ font-weight:600; font-size:.86rem; }
+    .fab-save-msg{ margin:0; font-size:.85rem; color:#155724; min-height:1.2em; }
+    .fab-save-msg.is-error{ color:#b3123a; }
+    @media (max-width:767px){
+      .card .fab-tabs{ flex-wrap:nowrap; overflow-x:auto; padding:10px 12px 0; -webkit-overflow-scrolling:touch; scrollbar-width:thin; }
+      .card .fab-tabs .fab-tab{ white-space:nowrap; flex:none; }
+    }
+    @media (max-width:575px){
+      .table.fab-leads thead th{ white-space:normal; width:auto!important; }
+      .table.fab-leads td{ word-break:break-word; }
+    }
     /* DataTables "+" control sits in the first (Received) column */
     table.dataTable.dtr-inline.collapsed>tbody>tr>td.dtr-control{ padding-left:34px; }
     #detailModal dt{ font-weight:600; } #detailModal dd{ margin-bottom:.5rem; }
@@ -97,30 +145,33 @@
 </head>
 <body class="hold-transition sidebar-mini layout-fixed layout-navbar-fixed layout-footer-fixed">
 <div class="wrapper">
+  @php
+    $newContacts = \App\Support\Leads::newCount('contacts');
+    $newLanding = \App\Support\Leads::newCount('forms');
+  @endphp
   <!-- Navbar -->
   <nav class="main-header navbar navbar-expand navbar-white navbar-light">
-    <!-- Left navbar links -->
     <ul class="navbar-nav">
       <li class="nav-item">
-        <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+        <a class="nav-link" data-widget="pushmenu" href="#" role="button" aria-label="Show or hide the menu"><i class="fas fa-bars"></i></a>
       </li>
-      <!-- <li class="nav-item d-none d-sm-inline-block">
-        <a href="#" class="nav-link">Contact</a>
-      </li> -->
     </ul>
-    <div>
+    <a href="{{ url('admin/dashboard') }}" aria-label="Dashboard">
       <img src="{{ asset('assets/images/logo.png') }}" alt="Fab Aesthetics" class="fab-navbar-logo">
-    </div>
+    </a>
 
-    <!-- Right navbar links -->
-    <ul class="navbar-nav ml-auto">
-
-      <!-- Notifications Dropdown Menu -->
-      <li class="nav-item dropdown">
-        <form action="{{ url('/admin/logout') }}" method="post">
+    <ul class="navbar-nav ml-auto align-items-center">
+      <li class="nav-item d-none d-sm-block">
+        <a href="{{ url('/') }}" class="nav-link" target="_blank" rel="noopener"><i class="fas fa-external-link-alt mr-1"></i>View website</a>
+      </li>
+      <li class="nav-item">
+        <a href="{{ url('admin/account') }}" class="nav-link" title="My account"><i class="fas fa-user-circle mr-1"></i><span class="d-none d-md-inline">{{ session('user') }}</span></a>
+      </li>
+      <li class="nav-item">
+        <form action="{{ url('/admin/logout') }}" method="post" class="m-0">
           @csrf
-          <button type="submit" class="nav-link btn btn-link"><b>Logout</b></button>
-      </form>
+          <button type="submit" class="nav-link btn btn-link"><i class="fas fa-sign-out-alt mr-1"></i><b>Logout</b></button>
+        </form>
       </li>
     </ul>
   </nav>
@@ -133,103 +184,77 @@
   @endif
 
   <!-- Main Sidebar Container -->
-  <aside class="main-sidebar sidebar-dark-primary elevation-5">
-    <!-- Brand Logo -->
-    <a href="{{url('admin/dashboard')}}" class="brand-link">
-      <img src="{{asset('admin_assets/dist/img/AdminLTELogo.png')}}" alt="AdminLTE Logo" class="brand-image img-circle elevation-3"
-           style="opacity: .8">
-      <span class="brand-text font-weight-light">Admin Panel</span>
+  <aside class="main-sidebar sidebar-dark-primary elevation-4">
+    <a href="{{ url('admin/dashboard') }}" class="brand-link">
+      <img src="{{ asset('d5/img/brand/monogram-pink.png') }}" alt="" class="brand-image fab-brand-mark">
+      <span class="brand-text">Fab Aesthetics</span>
     </a>
 
-    <!-- Sidebar -->
     <div class="sidebar">
-      <!-- Sidebar user panel (optional) -->
-      <!-- <div class="user-panel mt-3 pb-3 mb-3 d-flex">
-        <div class="image">
-          <img src="{{asset('admin_assets/dist/img/user2-160x160.jpg')}}" class="img-circle elevation-2" alt="User Image">
-        </div>
-        <div class="info">
-          <a href="{{url('admin/dashboard')}}" class="d-block">Chahal Academy</a>
-        </div>
-      </div> -->
-
-      <!-- Sidebar Menu -->
-      <nav class="mt-2">
+      <nav class="mt-2" aria-label="Admin menu">
         <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
-          <!-- Add icons to the links using the .nav-icon class
-               with font-awesome or any other icon font library -->
           <li class="nav-item">
-            <a href="{{url('/admin/dashboard')}}" class="nav-link {{ Request::is('admin/dashboard') ? 'active' : '' }}">
-              <i class="nav-icon fas fa-home"></i>
-              <p>Home</p>
+            <a href="{{ url('/admin/dashboard') }}" class="nav-link {{ Request::is('admin/dashboard') ? 'active' : '' }}">
+              <i class="nav-icon fas fa-home"></i><p>Dashboard</p>
+            </a>
+          </li>
+
+          <li class="nav-header">ENQUIRIES</li>
+          <li class="nav-item">
+            <a href="{{ url('/admin/contact') }}" class="nav-link {{ Request::is('admin/contact') ? 'active' : '' }}">
+              <i class="nav-icon fas fa-address-card"></i>
+              <p>Contact Enquiries @if($newContacts)<span class="badge fab-new-badge right" title="{{ $newContacts }} new">{{ $newContacts }}</span>@endif</p>
             </a>
           </li>
           <li class="nav-item">
-            <a href="{{url('/admin/contact')}}" class="nav-link {{ Request::is('admin/contact') ? 'active' : '' }}">
-              <i class="nav-icon fas fa-address-card "></i>
-              <p>
-               Contact Enquiries
-              </p>
+            <a href="{{ url('/admin/enquiryform') }}" class="nav-link {{ Request::is('admin/enquiryform') ? 'active' : '' }}">
+              <i class="nav-icon fas fa-bullhorn"></i>
+              <p>Landing Page Enquiries @if($newLanding)<span class="badge fab-new-badge right" title="{{ $newLanding }} new">{{ $newLanding }}</span>@endif</p>
             </a>
-            <a href="{{url('/admin/enquiryform')}}" class="nav-link {{ Request::is('admin/enquiryform') ? 'active' : '' }}">
-              <i class="nav-icon fas fa-address-card "></i>
-              <p>
-               Landing Page Enquiries
-              </p>
+          </li>
+
+          <li class="nav-header">CONTENT</li>
+          <li class="nav-item">
+            <a href="{{ url('/admin/service/list') }}" class="nav-link {{ Request::is('admin/service*') ? 'active' : '' }}">
+              <i class="nav-icon fas fa-spa"></i><p>Treatments</p>
             </a>
           </li>
           <li class="nav-item">
-            <a href="{{url('/admin/service/list')}}" class="nav-link {{ Request::is('admin/service/list') ? 'active' : '' }}">
-              <i class="nav-icon fas fa-th-list"></i>
-              <p>
-               Services
-              </p>
+            <a href="{{ url('/admin/blog/list') }}" class="nav-link {{ Request::is('admin/blog*') ? 'active' : '' }}">
+              <i class="nav-icon fas fa-newspaper"></i><p>Blogs</p>
+            </a>
+          </li>
+
+          <li class="nav-header">SEO</li>
+          <li class="nav-item">
+            <a href="{{ url('/admin/seo') }}" class="nav-link {{ Request::is('admin/seo') || Request::is('admin/seo/pages*') ? 'active' : '' }}">
+              <i class="nav-icon fas fa-search"></i><p>SEO Dashboard</p>
             </a>
           </li>
           <li class="nav-item">
-            <a href="{{url('/admin/blog/list')}}" class="nav-link {{ Request::is('admin/blog/list') ? 'active' : '' }}">
-              <i class="nav-icon fas fa-th-list"></i>
-              <p>
-               Blogs
-              </p>
+            <a href="{{ url('/admin/seo/redirects') }}" class="nav-link {{ Request::is('admin/seo/redirects') ? 'active' : '' }}">
+              <i class="nav-icon fas fa-random"></i><p>Redirects</p>
             </a>
           </li>
+
+          <li class="nav-header">ACCOUNT</li>
           <li class="nav-item">
-            <a href="{{url('/admin/seo')}}" class="nav-link {{ Request::is('admin/seo') || Request::is('admin/seo/pages*') ? 'active' : '' }}">
-              <i class="nav-icon fas fa-search"></i>
-              <p>SEO: Dashboard</p>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="{{url('/admin/seo/redirects')}}" class="nav-link {{ Request::is('admin/seo/redirects') ? 'active' : '' }}">
-              <i class="nav-icon fas fa-random"></i>
-              <p>SEO: Redirects</p>
+            <a href="{{ url('/admin/account') }}" class="nav-link {{ Request::is('admin/account') ? 'active' : '' }}">
+              <i class="nav-icon fas fa-key"></i><p>Change password</p>
             </a>
           </li>
         </ul>
       </nav>
-      <!-- /.sidebar-menu -->
     </div>
-    <!-- /.sidebar -->
   </aside>
 
 
 @yield('content')
 
 
-  <!-- Control Sidebar -->
-<aside class="control-sidebar control-sidebar-dark">
-  <!-- Control sidebar content goes here -->
-</aside>
-<!-- /.control-sidebar -->
-
-<!-- Main Footer -->
 <footer class="main-footer">
-  <strong>Copyright &copy; <a href="{{url('/')}}">Fab Aesthetics</a>.</strong>
-  All rights reserved.
-  <div class="float-right d-none d-sm-inline-block">
-    <b>Version</b> 2.0
-  </div>
+  <strong>&copy; {{ date('Y') }} <a href="{{ url('/') }}" target="_blank" rel="noopener">Fab Aesthetics</a></strong>
+  <span class="text-muted"> · Admin panel</span>
 </footer>
 </div>
 <!-- ./wrapper -->

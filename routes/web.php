@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\FrontendController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\SeoAdminController;
+use App\Http\Controllers\LeadAdminController;
+use App\Http\Controllers\AccountController;
 
 /*
 |--------------------------------------------------------------------------
@@ -14,41 +16,51 @@ use App\Http\Controllers\SeoAdminController;
 | existing rankings and backlinks carry over.
 */
 
-//Admin Panel
+//Admin Panel (login is public; everything else requires a logged-in admin)
 Route::get('/admin',[AdminController::class,'index']);
 Route::post('/admin/login',[AdminController::class,'doLogin'])->middleware('throttle:10,1'); // max 10 attempts a minute
-Route::get('/admin/dashboard',[AdminController::class,'dashboard']);
-Route::post('/admin/logout', [AdminController::class, 'logout']);
-Route::get('/admin/contact',[AdminController::class,'contact']);
-Route::get('/admin/enquiryform',[AdminController::class,'enquiryform']);
-Route::get('/admin/leads/export',[AdminController::class,'exportleads']);
 
-//service
-Route::get('/admin/service/list',[AdminController::class,'servicelist']);
-Route::get('/admin/service/create',[AdminController::class,'servicecreate']);
-Route::post('/admin/service/create',[AdminController::class,'saveservice']);
-Route::get('/admin/service/edit/{id}',[AdminController::class,'serviceedit']);
-Route::post('/admin/service/update/{id}',[AdminController::class,'updateservice']);
-Route::get('/admin/service/delete/{id}',[AdminController::class,'deleteservice']);
+Route::middleware('admin.auth')->group(function () {
+    Route::get('/admin/dashboard',[AdminController::class,'dashboard']);
+    Route::post('/admin/logout', [AdminController::class, 'logout']);
+    Route::get('/admin/account', [AccountController::class, 'show']);
+    Route::post('/admin/account', [AccountController::class, 'update'])->middleware('throttle:10,1');
 
-//Blog
-Route::get('/admin/blog/list',[AdminController::class,'bloglist']);
-Route::get('/admin/blog/create',[AdminController::class,'blogcreate']);
-Route::post('/admin/blog/create',[AdminController::class,'saveblog']);
-Route::get('/admin/blog/edit/{id}',[AdminController::class,'blogedit']);
-Route::post('/admin/blog/update/{id}',[AdminController::class,'updateblog']);
-Route::get('/admin/blog/delete/{id}',[AdminController::class,'deleteblog']);
+    // Enquiries (leads)
+    Route::get('/admin/contact',[LeadAdminController::class,'contacts']);
+    Route::get('/admin/enquiryform',[LeadAdminController::class,'landing']);
+    Route::get('/admin/leads/export',[AdminController::class,'exportleads']);
+    Route::post('/admin/leads/{source}/bulk',[LeadAdminController::class,'bulk'])->whereIn('source', ['contacts', 'forms']);
+    Route::post('/admin/leads/{source}/{id}',[LeadAdminController::class,'update'])->whereIn('source', ['contacts', 'forms'])->whereNumber('id');
+    Route::post('/admin/leads/{source}/{id}/delete',[LeadAdminController::class,'destroy'])->whereIn('source', ['contacts', 'forms'])->whereNumber('id');
 
-//SEO
-Route::get('/admin/seo',[SeoAdminController::class,'dashboard']);
-Route::post('/admin/seo/toggle',[SeoAdminController::class,'toggle']);
-Route::post('/admin/seo/site-index',[SeoAdminController::class,'siteIndex']);
-Route::redirect('/admin/seo/pages', '/admin/seo');
-Route::get('/admin/seo/pages/{key}',[SeoAdminController::class,'editPage']);
-Route::post('/admin/seo/pages/{key}',[SeoAdminController::class,'savePage']);
-Route::get('/admin/seo/redirects',[SeoAdminController::class,'redirects']);
-Route::post('/admin/seo/redirects',[SeoAdminController::class,'saveRedirect']);
-Route::post('/admin/seo/redirects/{id}/delete',[SeoAdminController::class,'deleteRedirect']);
+    //service
+    Route::get('/admin/service/list',[AdminController::class,'servicelist']);
+    Route::get('/admin/service/create',[AdminController::class,'servicecreate']);
+    Route::post('/admin/service/create',[AdminController::class,'saveservice']);
+    Route::get('/admin/service/edit/{id}',[AdminController::class,'serviceedit']);
+    Route::post('/admin/service/update/{id}',[AdminController::class,'updateservice']);
+    Route::post('/admin/service/delete/{id}',[AdminController::class,'deleteservice']); // POST + CSRF: a link must not be able to delete
+
+    //Blog
+    Route::get('/admin/blog/list',[AdminController::class,'bloglist']);
+    Route::get('/admin/blog/create',[AdminController::class,'blogcreate']);
+    Route::post('/admin/blog/create',[AdminController::class,'saveblog']);
+    Route::get('/admin/blog/edit/{id}',[AdminController::class,'blogedit']);
+    Route::post('/admin/blog/update/{id}',[AdminController::class,'updateblog']);
+    Route::post('/admin/blog/delete/{id}',[AdminController::class,'deleteblog']);
+
+    //SEO
+    Route::get('/admin/seo',[SeoAdminController::class,'dashboard']);
+    Route::post('/admin/seo/toggle',[SeoAdminController::class,'toggle']);
+    Route::post('/admin/seo/site-index',[SeoAdminController::class,'siteIndex']);
+    Route::redirect('/admin/seo/pages', '/admin/seo');
+    Route::get('/admin/seo/pages/{key}',[SeoAdminController::class,'editPage']);
+    Route::post('/admin/seo/pages/{key}',[SeoAdminController::class,'savePage']);
+    Route::get('/admin/seo/redirects',[SeoAdminController::class,'redirects']);
+    Route::post('/admin/seo/redirects',[SeoAdminController::class,'saveRedirect']);
+    Route::post('/admin/seo/redirects/{id}/delete',[SeoAdminController::class,'deleteRedirect']);
+});
 
 
 //Frontend

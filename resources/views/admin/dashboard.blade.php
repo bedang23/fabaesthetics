@@ -21,27 +21,13 @@
 </div>
 <!-- /.content-header -->
 
-<div class="content">
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-lg-12 text-center">
-              @if($mesg ?? '')
-              <div class="alert alert-danger">
-                  {{ $mesg }}
-              </div>
-              @endif
-            </div>
-        </div>
-    </div>
-</div>
-
 <!-- Main content -->
 <div class="content">
   <div class="container-fluid">
     <div class="row">
       @foreach($stats as $st)
         <div class="col-sm-6 col-xl-3">
-          <a href="{{ $st['url'] }}" class="fab-stat card">
+          <a href="{{ $st['url'] }}" class="fab-stat card {{ !empty($st['hot']) ? 'is-hot' : '' }}">
             <span class="fab-stat-ico"><i class="fas {{ $st['icon'] }}"></i></span>
             <span class="fab-stat-body">
               <span class="fab-stat-value">{{ number_format($st['value']) }}</span>
@@ -64,18 +50,20 @@
       <div class="card-body p-0">
         <div class="table-responsive">
           <table class="table table-hover mb-0 fab-leads">
-            <thead><tr><th>Received</th><th>From</th><th>Name</th><th class="d-none d-md-table-cell">Phone / Email</th><th class="d-none d-lg-table-cell">Message</th><th class="text-center">View</th></tr></thead>
+            <thead><tr><th>Received</th><th class="d-none d-sm-table-cell">From</th><th>Name</th><th>Status</th><th class="d-none d-xl-table-cell">Phone / Email</th><th class="d-none d-lg-table-cell">Message</th><th class="text-center">View</th></tr></thead>
             <tbody>
             @forelse($latest as $r)
               @php $at = $r->created_at ? \Carbon\Carbon::parse($r->created_at) : null; @endphp
-              <tr>
+              <tr class="{{ $r->status === 'new' ? 'is-new' : '' }}">
                 <td>@if($at)<div class="fab-date">{{ $at->format('d M Y') }}</div><div class="fab-cell-muted">{{ $at->format('g:i A') }}</div>@else<span class="fab-cell-muted">Not recorded</span>@endif</td>
-                <td><span class="fab-badge">{{ $r->kind }}</span></td>
+                <td class="d-none d-sm-table-cell"><span class="fab-badge">{{ $r->kind }}</span></td>
                 <td class="fab-lead-name">{{ $r->name }}</td>
-                <td class="d-none d-md-table-cell fab-contact">@if($r->phone)<div>{{ $r->phone }}</div>@endif<div class="fab-cell-muted fab-wrap">{{ $r->email }}</div></td>
+                <td><span class="fab-status {{ \App\Support\Leads::badgeClass($r->status) }}" data-status-badge>{{ \App\Support\Leads::label($r->status) }}</span></td>
+                <td class="d-none d-xl-table-cell fab-contact">@if($r->phone)<div>{{ $r->phone }}</div>@endif<div class="fab-cell-muted fab-wrap">{{ $r->email }}</div></td>
                 <td class="d-none d-lg-table-cell"><div class="fab-msg-preview">{{ $r->message }}</div></td>
                 <td class="text-center">
-                  <button type="button" class="btn btn-sm btn-primary fab-view-btn" title="View full enquiry" data-toggle="modal" data-target="#detailModal"
+                  <button type="button" class="btn btn-sm btn-primary fab-view-btn" title="Open enquiry" data-toggle="modal" data-target="#detailModal"
+                    data-id="{{ $r->id }}" data-lead-source="{{ $r->source }}" data-status="{{ $r->status }}" data-notes="{{ $r->notes }}"
                     data-name="{{ $r->name }}" data-email="{{ $r->email }}" data-phone="{{ $r->phone }}"
                     data-date="{{ $at ? $at->format('d M Y, g:i A') : 'Not recorded' }}" data-message="{{ $r->message }}"
                     data-treatment="{{ $r->treatment ?? '' }}"
@@ -85,7 +73,7 @@
                 </td>
               </tr>
             @empty
-              <tr><td colspan="6" class="text-center fab-cell-muted py-4">No enquiries yet.</td></tr>
+              <tr><td colspan="7" class="text-center fab-cell-muted py-4">No enquiries yet.</td></tr>
             @endforelse
             </tbody>
           </table>

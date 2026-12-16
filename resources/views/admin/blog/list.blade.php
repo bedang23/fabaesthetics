@@ -86,7 +86,13 @@
 <script type="text/javascript">
     function deleteRow(id) {
       if (confirm("Are you sure you want to delete this blog? This cannot be undone.")) {
-        window.location.href = '{{url("/admin/blog/delete")}}/' + id;
+        // POST with the CSRF token (deleting through a plain link would let any web page trigger it)
+        var f = document.createElement('form');
+        f.method = 'post';
+        f.action = '{{ url("/admin/blog/delete") }}/' + id;
+        f.innerHTML = '<input type="hidden" name="_token" value="{{ csrf_token() }}">';
+        document.body.appendChild(f);
+        f.submit();
       }
     }
 </script>

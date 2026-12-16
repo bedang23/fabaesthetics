@@ -260,6 +260,9 @@ class FrontendController extends Controller
         if (Schema::hasColumn('contacts', 'treatment')) {
             $lead += ['treatment' => $data['treatment'] ?? null] + array_map(fn ($v) => $v !== '' ? $v : null, $attribution);
         }
+        if (Schema::hasColumn('contacts', 'status')) {
+            $lead['status'] = 'new'; // shows in the admin inbox as New
+        }
         return $lead;
     }
 
