@@ -6,16 +6,16 @@
   $menu = config('menu');
   $wa = 'https://wa.me/' . $c['whatsapp'] . '?text=' . rawurlencode($c['whatsapp_text']);
   $heroSlides = [
-    ['image' => 'assets/images/home/office-one.jpg', 'alt' => 'Reception and lounge at Fab Aesthetics, Andheri West'],
-    ['image' => 'assets/images/home/office-two.jpg', 'alt' => 'Treatment room with advanced aesthetic devices at Fab Aesthetics'],
-    ['image' => 'assets/images/home/office-three.jpg', 'alt' => 'Consultation room at Fab Aesthetics, Oshiwara'],
+    ['image' => 'assets/images/clinic/reception-lounge.jpg', 'alt' => 'Reception and lounge at Fab Aesthetics, Andheri West'],
+    ['image' => 'assets/images/clinic/treatment-suite.jpg', 'alt' => 'Private treatment suite at Fab Aesthetics'],
+    ['image' => 'assets/images/clinic/consultation-room.jpg', 'alt' => 'Consultation room at Fab Aesthetics, Oshiwara'],
   ];
   $gallery = [
-    ['image' => 'assets/images/home/office-two.jpg', 'alt' => 'Treatment room at Fab Aesthetics', 'label' => 'The treatment suite'],
-    ['image' => 'assets/images/home/treatment-one.jpg', 'alt' => 'Facial treatment in progress', 'label' => 'Advanced facials'],
-    ['image' => 'assets/images/home/office-one.jpg', 'alt' => 'Reception lounge at Fab Aesthetics', 'label' => 'Reception & lounge'],
-    ['image' => 'assets/images/home/treatment-three.jpg', 'alt' => 'Scalp treatment in progress', 'label' => 'Hair & scalp care'],
-    ['image' => 'assets/images/home/office-three.jpg', 'alt' => 'Consultation room at Fab Aesthetics', 'label' => 'Private consultations'],
+    ['image' => 'assets/images/clinic/reception-lounge.jpg', 'alt' => 'Reception and waiting lounge at Fab Aesthetics', 'label' => 'Reception & lounge'],
+    ['image' => 'assets/images/clinic/reception-signage.jpg', 'alt' => 'Fab Aesthetics by Dr. Samreen Khan sign at the clinic reception', 'label' => 'Welcome to Fab Aesthetics'],
+    ['image' => 'assets/images/clinic/treatment-suite.jpg', 'alt' => 'Private treatment suite at Fab Aesthetics', 'label' => 'The treatment suite'],
+    ['image' => 'assets/images/clinic/treatment-room.jpg', 'alt' => 'Treatment room with a pink treatment bed at Fab Aesthetics', 'label' => 'Private treatment rooms'],
+    ['image' => 'assets/images/clinic/consultation-room.jpg', 'alt' => 'Consultation room at Fab Aesthetics', 'label' => 'Private consultations'],
   ];
 @endphp
 

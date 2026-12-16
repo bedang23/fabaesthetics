@@ -15,13 +15,14 @@ return [
     'tagline'     => 'Skin, Hair & Aesthetic Clinic in Andheri West, Mumbai',
     'url'         => env('APP_URL', 'https://fabaesthetics.in'),
     'logo'        => 'assets/images/logo.png',
-    'default_og'  => 'assets/images/dr-samreen-khan.jpg',
+    'default_og'  => 'assets/images/og-default.jpg', // 1200x630, reception signage
     'founded'     => null,
 
     'doctor' => [
         'name'        => 'Dr. Samreen Khan',
         'role'        => 'Clinical Head & Aesthetic Cosmetologist',
-        'image'       => 'assets/images/dr-samreen-khan.jpg',
+        'image'       => 'assets/images/dr-samreen-khan-portrait.jpg', // portrait, at the new clinic
+        'headshot'    => 'assets/images/dr-samreen-khan-headshot.jpg', // square, for round author avatars
         'alma_mater'  => 'Maharashtra University of Health Sciences (MUHS), Nashik',
         'short'       => 'Dr. Samreen Khan is the clinical head at Fab Aesthetics. She has graduated from the prestigious Maharashtra University of Health Sciences (MUHS), Nasik and is a proud “Gold medalist”. She is an internationally trained aesthetic cosmetologist.',
         'long'        => 'Dr. Samreen has worked with renowned surgeons across the country. She routinely hosts her own staff, honing their skills through training by renowned cosmetology dermatologists and surgeons on a periodic basis. Dr. Samreen Khan specializes in non-invasive aesthetic cosmetology procedures. She has expertise in anti-ageing treatments, skin rejuvenation treatments, laser treatments, eyebrow reshaping, fillers and lip lightening to name a few. We provide a wide range of skincare and minimally invasive procedures, all performed to the highest of medical standards.',
@@ -79,9 +80,9 @@ return [
     ],
 
     'clinic_photos' => [
-        ['image' => 'assets/images/home/office-one.jpg', 'alt' => 'Reception and waiting lounge at Fab Aesthetics, Andheri West'],
-        ['image' => 'assets/images/home/office-three.jpg', 'alt' => 'Consultation room at Fab Aesthetics clinic, Oshiwara'],
-        ['image' => 'assets/images/home/office-two.jpg', 'alt' => 'Treatment room with aesthetic devices at Fab Aesthetics'],
+        ['image' => 'assets/images/clinic/reception-lounge.jpg', 'alt' => 'Reception and waiting lounge at Fab Aesthetics, Andheri West'],
+        ['image' => 'assets/images/clinic/consultation-room.jpg', 'alt' => 'Consultation room at Fab Aesthetics clinic, Oshiwara'],
+        ['image' => 'assets/images/clinic/treatment-suite.jpg', 'alt' => 'Private treatment suite at Fab Aesthetics'],
     ],
 
     // Real patient results (keys match service slugs so pages can cross-link)

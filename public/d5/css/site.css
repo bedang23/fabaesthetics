@@ -482,7 +482,7 @@ details[open] .acc-icon::after { transform: translate(-50%, -50%) rotate(0); }
 .inline-block h2 { font-size: 1.9rem; }
 
 .author-box { display: flex; gap: 1.2rem; align-items: flex-start; margin-top: 3rem; padding: 1.5rem; border-radius: var(--radius); background: var(--sand); border: 1px solid var(--line); }
-.author-img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; object-position: 63% 30%; flex: none; }
+.author-img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; flex: none; }
 .author-label { margin: 0; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
 .author-name { margin: .1rem 0 .3rem; font-family: var(--serif); font-size: 1.4rem; }
 .author-name a { color: var(--ink); text-decoration: none; }
@@ -536,7 +536,7 @@ a.pg-btn:hover, a.pg-num:hover { border-color: var(--maroon); color: var(--maroo
 .lp-hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
 .lp-hero .lead { margin: 1rem 0 1.4rem; }
 .lp-doctor { margin-top: 1.6rem; border-radius: var(--radius); overflow: hidden; aspect-ratio: 16 / 9; }
-.lp-doctor img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; }
+.lp-doctor img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; }
 .lp-form { position: sticky; top: 96px; border: 1px solid var(--line); }
 .lp-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 2.4rem; }
 .lp-group { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; }

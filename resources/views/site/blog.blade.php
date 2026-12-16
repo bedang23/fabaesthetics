@@ -47,7 +47,7 @@
       </div>
 
       <aside class="author-box" aria-label="About the author">
-        {!! \App\Support\Img::tag($c['doctor']['image'], $c['doctor']['name'], '96px', ['max' => 480, 'class' => 'author-img']) !!}
+        {!! \App\Support\Img::tag($c['doctor']['headshot'], $c['doctor']['name'], '96px', ['max' => 480, 'class' => 'author-img']) !!}
         <div>
           <p class="author-label">Written by</p>
           <p class="author-name"><a href="{{ url('about') }}">{{ $blog->author }}</a></p>
