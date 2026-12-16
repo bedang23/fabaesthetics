@@ -42,7 +42,7 @@ Local content backup from before the rewrite: `storage/app/backups/content-befor
 ## Live since 29 Nov 2026 — deploying changes
 
 Deploys go through git (see DEPLOYMENT.md): commit to `main` of `bedang23/fabaesthetics`, then `git pull` on the server.
-The local clone is `E:\Project\Fabaesthetics\Backup\website` (`git config core.longpaths true` is needed on Windows:
+The local clone is `E:\Project\Fabaesthetics\website\website` (`git config core.longpaths true` is needed on Windows:
 ckfinder has very long thumbnail paths). `E:\Project\Fabaesthetics\new\design5` was the working folder for the redesign
 (not a repo; its `vendor/` and `composer.lock` were built on PHP 8.4 — never commit that lock).
 
@@ -54,7 +54,7 @@ Server gotchas learned at launch:
 - The live MySQL `services`/`blogs` columns `seo_title`/`seo_description` are NOT NULL (empty = default, stored as '').
 - `php artisan tinker` fails on the server (PsySH runtime dir); use a small PHP script that boots the app instead.
 - Backups from launch day are in `~/backups` on the server (DB dump, code tarball, old `.env`, previous commit
-  `1448fc5`) and the DB dump also in `E:\Project\Fabaesthetics\Backup\live-db`. Rollback: `git reset --hard 1448fc5`
+  `1448fc5`) and the DB dump also in `E:\Project\Fabaesthetics\website\live-db`. Rollback: `git reset --hard 1448fc5`
   on the server + restore the DB dump.
 
 After content changes: `php artisan content:compliance` (must report "Clean").
@@ -65,7 +65,7 @@ After content changes: `php artisan content:compliance` (must report "Clean").
 # FAB Aesthetics — Design 1 ("Maison") — project notes for Claude
 
 Redesigned Laravel site for the FAB Aesthetics (Dr. Samreen Khan) skin & hair clinic.
-Same backend, database and admin panel as the live site (`E:\Project\Fabaesthetics\Backup\website`),
+Same backend, database and admin panel as the live site (`E:\Project\Fabaesthetics\website\website`),
 with SEO fields added; the public frontend is completely new. A sibling redesign lives in `..\design2`
 and shares the identical backend code (design1–4 are now retired; only design5 is maintained).
 
