@@ -51,8 +51,33 @@
       border:1px solid #ecdfe2; border-radius:999px; padding:2px 10px; font-size:.76rem; font-weight:600; white-space:nowrap; }
     .fab-excerpt{ max-width:320px; color:#6b5b60; font-size:.85rem;
       display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-    .fab-msg-preview{ max-width:520px; color:#5a4c50; font-size:.88rem;
-      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .fab-msg-preview{ color:#5a4c50; font-size:.88rem; overflow-wrap:anywhere;
+      display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+    /* navbar logo sized to AdminLTE's 57px fixed header (a taller bar hides page titles underneath it) */
+    .fab-navbar-logo{ height:40px; width:auto; display:block; }
+    /* dashboard stat tiles */
+    .fab-stat{ display:flex; flex-direction:row; align-items:center; gap:14px; padding:18px; color:#33262b; border-radius:10px; transition:box-shadow .2s; }
+    .fab-stat:hover{ color:#33262b; text-decoration:none; box-shadow:0 6px 18px rgba(103,27,50,.15); }
+    .fab-stat-ico{ flex:none; width:48px; height:48px; border-radius:12px; background:var(--fab-soft); color:var(--fab); display:grid; place-items:center; font-size:1.25rem; }
+    .fab-stat-body{ display:flex; flex-direction:column; line-height:1.25; }
+    .fab-stat-value{ font-size:1.6rem; font-weight:700; color:var(--fab); }
+    .fab-stat-label{ font-weight:600; font-size:.9rem; }
+    .fab-stat-sub{ font-size:.8rem; color:#8a7b80; }
+    /* enquiry tables */
+    .fab-leads td{ vertical-align:top; }
+    .fab-leads .fab-date{ font-weight:600; color:#33262b; white-space:nowrap; }
+    .fab-leads .fab-lead-name{ font-weight:600; color:#33262b; overflow-wrap:anywhere; min-width:130px; }
+    .fab-wrap{ overflow-wrap:anywhere; }
+    .fab-leads .fab-badge{ white-space:normal; }
+    .fab-leads-header{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .fab-leads-header::after{ display:none; }
+    .fab-leads-header .card-title{ float:none; }
+    .fab-export-form{ display:flex; align-items:center; gap:8px; margin:0; }
+    .fab-export-form select{ width:auto; min-width:150px; }
+    .fab-export-label{ font-size:.85rem; color:#6b5b60; font-weight:600; }
+    @media (max-width:575px){ .fab-export-form{ width:100%; } .fab-export-form select{ flex:1; min-width:0; } }
+    /* DataTables "+" control sits in the first (Received) column */
+    table.dataTable.dtr-inline.collapsed>tbody>tr>td.dtr-control{ padding-left:34px; }
     #detailModal dt{ font-weight:600; } #detailModal dd{ margin-bottom:.5rem; }
     .fab-actions .btn{ margin:2px; }
     .form-text-help{ font-size:.82rem; color:#9a8a8f; }
@@ -76,7 +101,7 @@
       </li> -->
     </ul>
     <div>
-      <img src="{{ asset('assets/images/logo.png') }}" alt="Fab Aesthetics" width="150px" class="img-responsive">
+      <img src="{{ asset('assets/images/logo.png') }}" alt="Fab Aesthetics" class="fab-navbar-logo">
     </div>
 
     <!-- Right navbar links -->
@@ -135,13 +160,13 @@
             <a href="{{url('/admin/contact')}}" class="nav-link {{ Request::is('admin/contact') ? 'active' : '' }}">
               <i class="nav-icon fas fa-address-card "></i>
               <p>
-               Contact Enquries
+               Contact Enquiries
               </p>
             </a>
             <a href="{{url('/admin/enquiryform')}}" class="nav-link {{ Request::is('admin/enquiryform') ? 'active' : '' }}">
               <i class="nav-icon fas fa-address-card "></i>
               <p>
-               Landing Page Enquries
+               Landing Page Enquiries
               </p>
             </a>
           </li>
@@ -243,7 +268,8 @@
                 "autoWidth": false,
                 "order": [],            // keep server order (newest first)
                 "pageLength": 25,
-                "columnDefs": [{ "orderable": false, "targets": 'no-sort' }]
+                "columnDefs": [{ "orderable": false, "targets": 'no-sort' }],
+                "language": { "emptyTable": "Nothing here yet." }
             });
         }
     });

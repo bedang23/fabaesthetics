@@ -70,7 +70,23 @@ class AdminController extends Controller
        //echo "<pre>";print_r($value);exit;
         if(isset($value))
         {
-            return view('admin/dashboard');
+            $monthStart = now()->startOfMonth();
+            $count = fn ($table, $from = null) => DB::table($table)->when($from, fn ($q) => $q->where('created_at', '>=', $from))->count();
+            $stats = [
+                ['label' => 'Contact enquiries this month', 'value' => $count('contacts', $monthStart), 'sub' => number_format($count('contacts')) . ' in total', 'icon' => 'fa-address-card', 'url' => url('admin/contact')],
+                ['label' => 'Landing page enquiries this month', 'value' => $count('forms', $monthStart), 'sub' => number_format($count('forms')) . ' in total', 'icon' => 'fa-bullhorn', 'url' => url('admin/enquiryform')],
+                ['label' => 'Treatments', 'value' => $count('services'), 'sub' => 'Services pages', 'icon' => 'fa-th-list', 'url' => url('admin/service/list')],
+                ['label' => 'Blog posts', 'value' => $count('blogs'), 'sub' => 'Published articles', 'icon' => 'fa-newspaper', 'url' => url('admin/blog/list')],
+            ];
+            // Latest enquiries from both forms, newest first
+            $pick = fn ($table, $kind) => DB::table($table)->orderByDesc('id')->limit(8)->get()->map(fn ($r) => (object) [
+                'kind' => $kind, 'name' => $r->name, 'phone' => $r->phone, 'email' => $r->email, 'message' => $r->message,
+                'treatment' => $r->treatment ?? null, 'created_at' => $r->created_at, 'id' => $r->id,
+                'utm_source' => $r->utm_source ?? null, 'utm_medium' => $r->utm_medium ?? null, 'utm_campaign' => $r->utm_campaign ?? null, 'page_url' => $r->page_url ?? null,
+            ]);
+            $latest = $pick('contacts', 'Contact')->concat($pick('forms', 'Landing page'))
+                ->sortByDesc(fn ($r) => $r->created_at ? strtotime($r->created_at) : 0)->take(8)->values();
+            return view('admin/dashboard', compact('stats', 'latest'));
         }
         else{
             return view('admin/login');
@@ -149,7 +165,7 @@ class AdminController extends Controller
         foreach ($query->get() as $lead) {
             $rows[] = [
                 $lead->id,
-                $lead->created_at ? \Carbon\Carbon::parse($lead->created_at)->format('d M Y, g:i A') : '',
+                $lead->created_at ? \Carbon\Carbon::parse($lead->created_at)->format('d M Y, g:i A') : 'Not recorded',
                 $lead->name,
                 $lead->email,
                 $lead->phone,
