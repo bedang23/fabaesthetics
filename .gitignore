@@ -21,3 +21,6 @@ yarn-error.log
 /.vscode
 /.zed
 /public/cache
+
+# local credentials file - never commit
+credential.txt
