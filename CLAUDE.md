@@ -59,6 +59,15 @@ Server gotchas learned at launch:
 
 After content changes: `php artisan content:compliance` (must report "Clean").
 
+Admin panel notes:
+- `admin/template.blade.php` loads jQuery, Bootstrap and DataTables at the *bottom* of the page, after
+  `@yield('content')`. Inline scripts inside views/partials must not call `$` directly; wrap them in
+  `document.addEventListener('DOMContentLoaded', ...)` (see `admin/partials/detail-modal.blade.php`).
+- Don't call `$('.ckeditor').ckeditor()`: the jQuery adapter isn't loaded; `ckeditor.js` already turns
+  every `<textarea class="ckeditor">` into an editor. A JS error in the template's ready handler stops DataTables.
+- List tables use DataTables responsive: give always-visible columns (name, actions) the class `all`.
+- Favicon links live in `partials/favicons.blade.php` (used by the site and admin); bump `?v=` when icons change.
+
 ---
 (Original design1 notes below; paths now use `public/d5/` instead of `public/d1/`.)
 
