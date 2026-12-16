@@ -79,6 +79,12 @@ return [
         ['name' => 'Sonam Arora', 'image' => 'assets/images/celebs/sonam-arora.jpg'],
     ],
 
+    'team_photo' => [
+        'image'   => 'assets/images/clinic/team-opening-day.jpg',
+        'alt'     => 'Dr. Samreen Khan with the Fab Aesthetics team at the clinic opening',
+        'caption' => 'Dr. Samreen and the team at the opening of the clinic',
+    ],
+
     'clinic_photos' => [
         ['image' => 'assets/images/clinic/reception-lounge.jpg', 'alt' => 'Reception and waiting lounge at Fab Aesthetics, Andheri West'],
         ['image' => 'assets/images/clinic/consultation-room.jpg', 'alt' => 'Consultation room at Fab Aesthetics clinic, Oshiwara'],

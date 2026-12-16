@@ -57,6 +57,21 @@
   </div>
 </section>
 
+<section class="section team" aria-labelledby="team-title">
+  <div class="wrap doctor-grid">
+    <figure class="team-photo">
+      {!! \App\Support\Img::tag($c['team_photo']['image'], $c['team_photo']['alt'], '(min-width: 960px) 46vw, 92vw', ['max' => 1600]) !!}
+      <figcaption>{{ $c['team_photo']['caption'] }}</figcaption>
+    </figure>
+    <div class="doctor-copy">
+      <p class="eyebrow">Our team</p>
+      <h2 class="h2" id="team-title">The people who look after you</h2>
+      <p>From your first call to your follow-up visit, you are looked after by Dr. Samreen's own team, trained by her and to her standards.</p>
+      <a href="#book" class="btn btn-outline" data-book>Book a consultation <svg class="i"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
 <section class="section clinic" aria-labelledby="clinic-title">
   <div class="wrap">
     <div class="section-head">

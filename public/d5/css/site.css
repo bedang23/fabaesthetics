@@ -900,3 +900,9 @@ body { background: var(--ivory); }
 @media (prefers-reduced-motion: reduce) { .hi-pulse { animation: none; } }
 @media (max-width: 1020px) { .hero-media--art { aspect-ratio: 10 / 9; } }
 @media (max-width: 720px) { .hero-caption { display: none; } }
+
+/* About: team photo (follows the vision section, so no extra top gap) */
+.section.team { padding-top: 0; }
+.team-photo { margin: 0; }
+.team-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: var(--shadow); }
+.team-photo figcaption { margin-top: .8rem; font-size: .85rem; color: var(--muted, #7a6a64); text-align: center; }
