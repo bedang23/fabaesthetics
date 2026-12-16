@@ -6,6 +6,7 @@
   <meta http-equiv="x-ua-compatible" content="ie=edge">
 
   <title>Admin | Dashboard</title>
+  @include('partials.favicons')
 
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="{{asset('admin_assets/plugins/fontawesome-free/css/all.min.css')}}">
@@ -230,8 +231,9 @@
 
 <script type="text/javascript">
     $(document).ready(function () {
-        // Rich text editor only where explicitly requested
-        $('.ckeditor').ckeditor();
+        // Rich text editor: ckeditor.js already turns every <textarea class="ckeditor"> into an editor by itself.
+        // (The old $('.ckeditor').ckeditor() call needed the jQuery adapter, which isn't loaded; it threw
+        // "ckeditor is not a function" on every admin page and stopped DataTables below from starting.)
 
         // Initialise DataTables on admin list tables (search / sort / paginate)
         if ($.fn.DataTable && $('#example1').length) {

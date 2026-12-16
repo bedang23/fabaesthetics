@@ -53,13 +53,13 @@
                           <td class="text-center">
                             <button type="button" class="btn btn-sm btn-primary fab-view-btn"
                               data-toggle="modal" data-target="#detailModal"
-                              data-name="{{ e($enquiry->name) }}"
-                              data-email="{{ e($enquiry->email) }}"
-                              data-phone="{{ e($enquiry->phone) }}"
+                              data-name="{{ $enquiry->name }}"
+                              data-email="{{ $enquiry->email }}"
+                              data-phone="{{ $enquiry->phone }}"
                               data-date="{{ isset($enquiry->created_at) ? \Carbon\Carbon::parse($enquiry->created_at)->format('M d, Y g:i A') : '—' }}"
-                              data-message="{{ e($enquiry->message) }}"
-                              data-treatment="{{ e($enquiry->treatment ?? '') }}"
-                              data-source="{{ e(collect([$enquiry->utm_source ?? null, $enquiry->utm_medium ?? null, $enquiry->utm_campaign ?? null])->filter()->implode(' / ') . (!empty($enquiry->page_url) ? '  ·  ' . $enquiry->page_url : '')) }}">
+                              data-message="{{ $enquiry->message }}"
+                              data-treatment="{{ $enquiry->treatment ?? '' }}"
+                              data-source="{{ collect([$enquiry->utm_source ?? null, $enquiry->utm_medium ?? null, $enquiry->utm_campaign ?? null])->filter()->implode(' / ') . (!empty($enquiry->page_url) ? '  ·  ' . $enquiry->page_url : '') }}">
                               <i class="fas fa-eye"></i>
                             </button>
                           </td>

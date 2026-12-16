@@ -70,7 +70,7 @@
                 <div class="form-group">
                   <label>Featured Image <span class="required-star">*</span></label>
                   <input type="file" name="featured_image" id="featured_image" class="form-control-file" accept="image/*" required>
-                  <img id="imgPreview" src="#" alt="" class="img-fluid rounded mt-2" style="display:none;max-height:160px;">
+                  <img id="imgPreview" alt="" class="img-fluid rounded mt-2" style="display:none;max-height:160px;">
                 </div>
               </div>
             </div>

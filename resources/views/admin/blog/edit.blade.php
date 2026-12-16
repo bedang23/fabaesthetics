@@ -69,7 +69,7 @@
                   @endif
                   <input type="file" name="featured_image" id="featured_image" class="form-control-file" accept="image/*">
                   <small class="form-text-help">Leave empty to keep the current image.</small>
-                  <img id="imgPreview" src="#" alt="" class="img-fluid rounded mt-2" style="display:none;max-height:160px;">
+                  <img id="imgPreview" alt="" class="img-fluid rounded mt-2" style="display:none;max-height:160px;">
                 </div>
               </div>
             </div>

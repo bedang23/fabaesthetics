@@ -25,18 +25,22 @@
 </div>
 
 <script>
-  $(function () {
+  // This partial renders inside the page content, before the layout loads jQuery at the bottom,
+  // so wait for DOMContentLoaded (fires after those scripts have run) before binding.
+  document.addEventListener('DOMContentLoaded', function () {
     $('#detailModal').on('show.bs.modal', function (event) {
       var b = $(event.relatedTarget);
-      $('#dm-name').text(b.data('name') || '—');
-      var em = b.data('email') || '';
+      // attr(), not data(): data() turns phone numbers into Numbers and parses JSON-looking text
+      var v = function (k) { return $.trim(b.attr('data-' + k) || ''); };
+      $('#dm-name').text(v('name') || '—');
+      var em = v('email');
       $('#dm-email').text(em || '—').attr('href', em ? 'mailto:' + em : '#');
-      var ph = b.data('phone') || '';
-      $('#dm-phone').text(ph || '—').attr('href', ph ? 'tel:' + ph : '#');
-      $('#dm-date').text(b.data('date') || '—');
-      $('#dm-message').text(b.data('message') || '—');
-      $('#dm-treatment').text(b.data('treatment') || '—');
-      $('#dm-source').text(b.data('source') || '—');
+      var ph = v('phone');
+      $('#dm-phone').text(ph || '—').attr('href', ph ? 'tel:' + ph.replace(/[^\d+]/g, '') : '#');
+      $('#dm-date').text(v('date') || '—');
+      $('#dm-message').text(v('message') || '—');
+      $('#dm-treatment').text(v('treatment') || '—');
+      $('#dm-source').text(v('source') || '—');
     });
   });
 </script>

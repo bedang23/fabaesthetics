@@ -6,6 +6,7 @@
   <meta http-equiv="x-ua-compatible" content="ie=edge">
 
   <title>Admin | Dashboard</title>
+  @include('partials.favicons')
 
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="{{asset('admin_assets/plugins/fontawesome-free/css/all.min.css')}}">
