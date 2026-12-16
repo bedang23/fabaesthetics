@@ -67,6 +67,14 @@ Admin panel notes:
   every `<textarea class="ckeditor">` into an editor. A JS error in the template's ready handler stops DataTables.
 - List tables use DataTables responsive: give always-visible columns (name, actions) the class `all`.
 - Favicon links live in `partials/favicons.blade.php` (used by the site and admin); bump `?v=` when icons change.
+- Every admin route except `/admin` and `/admin/login` sits in the `admin.auth` middleware group (routes/web.php).
+  Deletes are POST + CSRF, never GET links.
+- Enquiries: `contacts` (contact form) and `forms` (landing page) share `LeadAdminController`, `admin/leads.blade.php`
+  and `partials/leads-table.blade.php`; statuses live in `App\Support\Leads::STATUSES`. NULL status = enquiries from
+  before statuses existed ("Not set"); new ones default to 'new'. `created_at` has a DB default so it is never empty.
+- Timestamps are stored in UTC (server and DB sessions are UTC). Show them with `Leads::at()` (India time,
+  `config('clinic.timezone')`), never a bare `Carbon::parse()`.
+- forms #15-38 have no date (old site); the list shows the closest range from neighbouring dated rows.
 
 ---
 (Original design1 notes below; paths now use `public/d5/` instead of `public/d1/`.)
