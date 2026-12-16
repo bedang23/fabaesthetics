@@ -32,11 +32,11 @@
                     <tr>
                         <th style="width:50px;">#</th>
                         <th style="width:110px;">Date</th>
-                        <th style="width:150px;">Name</th>
+                        <th class="all" style="width:150px;">Name</th>
                         <th style="width:190px;">Email</th>
                         <th style="width:120px;">Phone</th>
                         <th>Message</th>
-                        <th class="no-sort text-center" style="width:80px;">View</th>
+                        <th class="no-sort text-center all" style="width:80px;">View</th>
                     </tr>
                 </thead>
                 <tbody>

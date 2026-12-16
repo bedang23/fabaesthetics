@@ -39,12 +39,12 @@
                     <tr>
                         <th>#</th>
                         <th class="no-sort">Image</th>
-                        <th>Title</th>
+                        <th class="all">Title</th>
                         <th>Category</th>
                         <th>URL / Slug</th>
                         <th>SEO Title</th>
                         <th>Date</th>
-                        <th class="no-sort text-center">Actions</th>
+                        <th class="no-sort text-center all">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
