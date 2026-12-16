@@ -76,7 +76,7 @@
     .fab-export-form select{ width:auto; min-width:150px; }
     .fab-export-label{ font-size:.85rem; color:#6b5b60; font-weight:600; }
     @media (max-width:575px){ .fab-export-form{ width:100%; } .fab-export-form select{ flex:1; min-width:0; } }
-    .fab-leads .fab-contact{ min-width:210px; }
+    .fab-leads .fab-contact{ min-width:250px; }
     @media (max-width:575px){
       .content-wrapper .card-body{ padding:.6rem; }
       .fab-leads th, .fab-leads td{ padding:.5rem .45rem; }
