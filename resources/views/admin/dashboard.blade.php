@@ -72,7 +72,7 @@
                 <td>@if($at)<div class="fab-date">{{ $at->format('d M Y') }}</div><div class="fab-cell-muted">{{ $at->format('g:i A') }}</div>@else<span class="fab-cell-muted">Not recorded</span>@endif</td>
                 <td><span class="fab-badge">{{ $r->kind }}</span></td>
                 <td class="fab-lead-name">{{ $r->name }}</td>
-                <td class="d-none d-md-table-cell">@if($r->phone)<div>{{ $r->phone }}</div>@endif<div class="fab-cell-muted fab-wrap">{{ $r->email }}</div></td>
+                <td class="d-none d-md-table-cell fab-contact">@if($r->phone)<div>{{ $r->phone }}</div>@endif<div class="fab-cell-muted fab-wrap">{{ $r->email }}</div></td>
                 <td class="d-none d-lg-table-cell"><div class="fab-msg-preview">{{ $r->message }}</div></td>
                 <td class="text-center">
                   <button type="button" class="btn btn-sm btn-primary fab-view-btn" title="View full enquiry" data-toggle="modal" data-target="#detailModal"

@@ -76,6 +76,14 @@
     .fab-export-form select{ width:auto; min-width:150px; }
     .fab-export-label{ font-size:.85rem; color:#6b5b60; font-weight:600; }
     @media (max-width:575px){ .fab-export-form{ width:100%; } .fab-export-form select{ flex:1; min-width:0; } }
+    .fab-leads .fab-contact{ min-width:210px; }
+    @media (max-width:575px){
+      .content-wrapper .card-body{ padding:.6rem; }
+      .fab-leads th, .fab-leads td{ padding:.5rem .45rem; }
+      .fab-leads .fab-lead-name{ min-width:0; }
+      .fab-leads .fab-date{ white-space:normal; }
+      .fab-leads .fab-view-btn{ padding:.25rem .45rem; }
+    }
     /* DataTables "+" control sits in the first (Received) column */
     table.dataTable.dtr-inline.collapsed>tbody>tr>td.dtr-control{ padding-left:34px; }
     #detailModal dt{ font-weight:600; } #detailModal dd{ margin-bottom:.5rem; }
