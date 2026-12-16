@@ -53,7 +53,7 @@
             <thead><tr><th>Received</th><th class="d-none d-sm-table-cell">From</th><th>Name</th><th>Status</th><th class="d-none d-xl-table-cell">Phone / Email</th><th class="d-none d-lg-table-cell">Message</th><th class="text-center">View</th></tr></thead>
             <tbody>
             @forelse($latest as $r)
-              @php $at = $r->created_at ? \Carbon\Carbon::parse($r->created_at) : null; @endphp
+              @php $at = \App\Support\Leads::at($r->created_at); @endphp
               <tr class="{{ $r->status === 'new' ? 'is-new' : '' }}">
                 <td>@if($at)<div class="fab-date">{{ $at->format('d M Y') }}</div><div class="fab-cell-muted">{{ $at->format('g:i A') }}</div>@else<span class="fab-cell-muted">Not recorded</span>@endif</td>
                 <td class="d-none d-sm-table-cell"><span class="fab-badge">{{ $r->kind }}</span></td>

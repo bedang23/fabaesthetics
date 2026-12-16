@@ -25,6 +25,24 @@ class Leads
 
     private static array $counts = [];
 
+    /** Timestamps are stored in UTC; the clinic reads them in India time. */
+    public static function tz(): string
+    {
+        return config('clinic.timezone', 'Asia/Kolkata');
+    }
+
+    /** A stored (UTC) timestamp as clinic-local time, or null when the enquiry has no date. */
+    public static function at($value): ?\Carbon\Carbon
+    {
+        return empty($value) ? null : \Carbon\Carbon::parse($value, 'UTC')->setTimezone(self::tz());
+    }
+
+    /** Start of the current month in clinic time, as UTC (for comparing with stored timestamps). */
+    public static function monthStartUtc(): \Carbon\Carbon
+    {
+        return now(self::tz())->startOfMonth()->utc();
+    }
+
     public static function valid(string $source): bool
     {
         return isset(self::SOURCES[$source]);

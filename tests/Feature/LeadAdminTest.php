@@ -42,13 +42,20 @@ class LeadAdminTest extends TestCase
         $this->assertSame('new', $row->status);
     }
 
+    public function test_late_evening_enquiry_shows_on_the_right_indian_date(): void
+    {
+        DB::table('contacts')->insert(['name' => 'Night Owl', 'email' => '', 'phone' => '9876543299', 'message' => 'x', 'created_at' => '2026-12-10 20:00:00']);
+        $this->admin()->get('/admin/contact')->assertOk()->assertSee('11 Dec 2026')->assertSee('1:30 AM');
+    }
+
     public function test_list_shows_date_status_tabs_and_filters(): void
     {
         $a = DB::table('forms')->insertGetId(['name' => 'Alpha Lead', 'email' => '', 'phone' => '9876543210', 'message' => 'hi', 'created_at' => '2026-12-10 10:30:00']);
         $b = DB::table('forms')->insertGetId(['name' => 'Spammy Lead', 'email' => '', 'phone' => '9876543211', 'message' => 'buy', 'status' => 'spam']);
 
         $this->admin()->get('/admin/enquiryform')->assertOk()
-            ->assertSee('10 Dec 2026')->assertSee('Alpha Lead')->assertDontSee('Spammy Lead')
+            ->assertSee('10 Dec 2026')->assertSee('4:00 PM') // stored 10:30 UTC = 4:00 PM India time
+            ->assertSee('Alpha Lead')->assertDontSee('Spammy Lead')
             ->assertSee('Inbox')->assertSee('Booked');
         $this->admin()->get('/admin/enquiryform?status=spam')->assertOk()->assertSee('Spammy Lead')->assertDontSee('Alpha Lead');
         $this->admin()->get('/admin/contact')->assertOk()->assertSee('Contact enquiries');

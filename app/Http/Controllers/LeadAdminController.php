@@ -52,7 +52,7 @@ class LeadAdminController extends Controller
     private function undatedRanges(string $source): array
     {
         $all = DB::table($source)->orderBy('id')->get(['id', 'created_at']);
-        $fmt = fn ($d) => \Carbon\Carbon::parse($d)->format('j M Y');
+        $fmt = fn ($d) => Leads::at($d)->format('j M Y');
         $prev = [];
         $last = null;
         foreach ($all as $r) {
@@ -74,7 +74,7 @@ class LeadAdminController extends Controller
     private function months(string $source): array
     {
         return DB::table($source)->whereNotNull('created_at')->orderByDesc('created_at')->pluck('created_at')
-            ->map(fn ($d) => \Carbon\Carbon::parse($d)->format('Y-m'))->unique()
+            ->map(fn ($d) => Leads::at($d)->format('Y-m'))->unique()
             ->mapWithKeys(fn ($m) => [$m => \Carbon\Carbon::createFromFormat('Y-m-d', $m . '-01')->format('F Y')])->all();
     }
 

@@ -20,7 +20,7 @@
   <tbody>
     @foreach ($rows as $r)
       @php
-        $at = !empty($r->created_at) ? \Carbon\Carbon::parse($r->created_at) : null;
+        $at = Leads::at($r->created_at ?? null); // India time
         $status = $hasStatus ? ($r->status ?? null) : null;
         $src = collect([$r->utm_source ?? null, $r->utm_medium ?? null, $r->utm_campaign ?? null])->filter()->implode(' / ')
              . (!empty($r->page_url) ? '  ·  ' . $r->page_url : '');

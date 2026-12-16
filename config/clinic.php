@@ -11,6 +11,7 @@
 return [
 
     'name'        => 'Fab Aesthetics',
+    'timezone'    => 'Asia/Kolkata', // dates in the admin panel (stored in UTC)
     'legal_name'  => 'Fab Aesthetics – Dr. Samreen Khan',
     'tagline'     => 'Skin, Hair & Aesthetic Clinic in Andheri West, Mumbai',
     'url'         => env('APP_URL', 'https://fabaesthetics.in'),

@@ -70,7 +70,7 @@ class AdminController extends Controller
        //echo "<pre>";print_r($value);exit;
         if(isset($value))
         {
-            $monthStart = now()->startOfMonth();
+            $monthStart = \App\Support\Leads::monthStartUtc(); // this month in India time
             $count = fn ($table, $from = null) => DB::table($table)->when($from, fn ($q) => $q->where('created_at', '>=', $from))->count();
             $hasStatus = \App\Support\Leads::hasStatus('contacts') && \App\Support\Leads::hasStatus('forms');
             $awaiting = $hasStatus ? DB::table('contacts')->where('status', 'new')->count() + DB::table('forms')->where('status', 'new')->count() : 0;
@@ -129,15 +129,15 @@ class AdminController extends Controller
             if (!preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $month)) {
                 abort(404);
             }
-            $start = \Carbon\Carbon::createFromFormat('Y-m-d', $month . '-01')->startOfDay();
-            $query->whereBetween('created_at', [$start, $start->copy()->endOfMonth()]);
+            $start = \Carbon\Carbon::createFromFormat('Y-m-d', $month . '-01', \App\Support\Leads::tz())->startOfDay();
+            $query->whereBetween('created_at', [$start->copy()->utc(), $start->copy()->endOfMonth()->utc()]);
         }
 
         $rows = [['#', 'Date', 'Name', 'Email', 'Phone', 'Status', 'Notes', 'Treatment', 'Message', 'Page', 'UTM Source', 'UTM Medium', 'UTM Campaign']];
         foreach ($query->get() as $lead) {
             $rows[] = [
                 $lead->id,
-                $lead->created_at ? \Carbon\Carbon::parse($lead->created_at)->format('d M Y, g:i A') : 'Not recorded',
+                $lead->created_at ? \App\Support\Leads::at($lead->created_at)->format('d M Y, g:i A') : 'Not recorded',
                 $lead->name,
                 $lead->email,
                 $lead->phone,
