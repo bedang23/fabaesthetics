@@ -6,6 +6,9 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\SeoAdminController;
 use App\Http\Controllers\LeadAdminController;
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\CelebrityAdminController;
+use App\Http\Controllers\LandingAdminController;
+use App\Http\Controllers\LandingPageController;
 
 /*
 |--------------------------------------------------------------------------
@@ -50,6 +53,19 @@ Route::middleware('admin.auth')->group(function () {
     Route::post('/admin/blog/update/{id}',[AdminController::class,'updateblog']);
     Route::post('/admin/blog/delete/{id}',[AdminController::class,'deleteblog']);
 
+    // Pillar landing pages: on/off switch
+    Route::get('/admin/landing-pages',[LandingAdminController::class,'index']);
+    Route::post('/admin/landing-pages/{key}',[LandingAdminController::class,'toggle'])->where('key', 'lp-[a-z0-9-]+');
+
+    // Celebrities (home page)
+    Route::get('/admin/celebrities',[CelebrityAdminController::class,'index']);
+    Route::get('/admin/celebrities/create',[CelebrityAdminController::class,'create']);
+    Route::post('/admin/celebrities',[CelebrityAdminController::class,'store']);
+    Route::get('/admin/celebrities/{id}/edit',[CelebrityAdminController::class,'edit'])->whereNumber('id');
+    Route::post('/admin/celebrities/{id}',[CelebrityAdminController::class,'update'])->whereNumber('id');
+    Route::post('/admin/celebrities/{id}/toggle',[CelebrityAdminController::class,'toggle'])->whereNumber('id');
+    Route::post('/admin/celebrities/{id}/delete',[CelebrityAdminController::class,'destroy'])->whereNumber('id');
+
     //SEO
     Route::get('/admin/seo',[SeoAdminController::class,'dashboard']);
     Route::post('/admin/seo/toggle',[SeoAdminController::class,'toggle']);
@@ -92,5 +108,10 @@ Route::get('/robots.txt', [FrontendController::class, 'robots']);
 Route::permanentRedirect('/new-home', '/');
 Route::permanentRedirect('/service', '/services');
 Route::permanentRedirect('/home', '/');
+
+// Pillar landing pages (config/landing.php) — 404 until switched on in Admin → Landing pages
+Route::get('{pillar}', [LandingPageController::class, 'show'])
+    ->where('pillar', implode('|', array_map('preg_quote', \App\Support\LandingPages::slugs())) ?: 'no-landing-pages')
+    ->name('pillar');
 
 Route::fallback([FrontendController::class, 'fallback']);

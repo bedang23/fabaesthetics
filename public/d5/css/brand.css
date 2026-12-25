@@ -165,3 +165,56 @@ h1, h2, h3, h4, h5 { font-weight: 400; letter-spacing: -.015em; }
 .book-modal-side { background: radial-gradient(300px 220px at 30% 10%, rgba(232, 162, 175, .25), transparent 70%), var(--deep-blush); color: var(--dust); }
 .book-modal-side img { width: 170px; }
 .book-modal-side a { color: var(--cashmere); }
+
+/* Home hero: the reception sign (plum wall, lit arch with damask, gold lettering) — site/parts/hero-arch.blade.php */
+.hero-media--arch { background: #4b1530; overflow: hidden; }
+.hero-media--arch::after { background: linear-gradient(90deg, rgba(63, 16, 38, .45), transparent 14%); }
+.arch-scene { position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 34% 30% at 18% -4%, rgba(255, 220, 236, .20), transparent 72%),
+    radial-gradient(ellipse 34% 30% at 82% -4%, rgba(255, 220, 236, .20), transparent 72%),
+    linear-gradient(180deg, #5d1c39 0%, #4f1731 55%, #3e1127 100%); }
+.arch-wash { position: absolute; top: 0; width: 30%; height: 60%; pointer-events: none;
+  background: radial-gradient(ellipse 50% 70% at 50% 0%, rgba(255, 226, 240, .10), transparent 75%); }
+.arch-wash--l { left: 4%; } .arch-wash--r { right: 4%; }
+.arch { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+  width: min(56%, 430px); height: 80%; min-height: 300px;
+  border-radius: 1000px 1000px 0 0;  /* large radius → a true semicircle top at any width */
+  background:
+    linear-gradient(rgba(238, 236, 232, .42), rgba(238, 236, 232, .42)),   /* soften the damask, as on the wall */
+    url('../img/hero/arch-damask.webp') center top / cover #e9e6e1;
+  box-shadow:
+    0 0 0 2px #7d5226,                           /* the wooden rim */
+    0 0 16px 4px rgba(255, 205, 105, .55),        /* LED spill on the wall */
+    0 0 60px 16px rgba(255, 190, 100, .16),
+    inset 0 0 0 2px rgba(255, 236, 160, .95),     /* bright LED line just inside the rim */
+    inset 0 0 14px 7px rgba(255, 216, 110, .90),  /* warm band at the edge … */
+    inset 0 0 38px 14px rgba(255, 222, 140, .38); /* … fading to silver-white in the middle */ }
+.arch-sign { position: absolute; left: 50%; top: 29%; transform: translateX(-50%); width: 86%;
+  /* acrylic letters stand off the wall: a crisp dark edge plus a soft cast shadow */
+  filter: drop-shadow(1px 1px 0 rgba(84, 52, 8, .65)) drop-shadow(3px 5px 4px rgba(60, 40, 15, .38)); }
+.arch-letters { display: block; width: 100%; aspect-ratio: 785 / 302;
+  /* mirror gold: bright highlights against dark bronze reflections */
+  background: linear-gradient(104deg, #6e4c10 0%, #c99a35 10%, #fbe7a6 19%, #9c6f1c 29%, #e2bd5e 40%, #fff4c8 47%, #8c6216 57%,
+                              #d6ae4e 68%, #f8e3a0 77%, #7a5412 88%, #c79a3a 100%);
+  -webkit-mask: url('../img/brand/sign-lettering.png') center / contain no-repeat;
+          mask: url('../img/brand/sign-lettering.png') center / contain no-repeat; }
+@media (max-width: 1020px) { .hero-media--arch { aspect-ratio: 10 / 9; } .arch { width: min(58%, 380px); } }
+@media (max-width: 560px) { .arch { width: 66%; height: 82%; min-height: 0; } }
+
+/* Celebrities: every photo keeps its own shape (portrait or landscape) at a shared height — never cropped — and opens larger on click */
+.celeb-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: clamp(16px, 2.5vw, 28px); max-width: 1160px; margin-inline: auto; }
+.celeb { aspect-ratio: auto; flex: 0 1 auto; width: calc(min(360px, 40vw) * var(--ar, .8) + 16px); max-width: 100%; padding: 8px; }
+.celeb-open { display: block; position: relative; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: calc(var(--radius) - 6px); overflow: hidden; }
+.celeb .celeb-open img { display: block; width: 100%; height: auto; aspect-ratio: var(--ar, .8); object-fit: contain; border-radius: 0; transition: transform .5s var(--ease); }
+.celeb-open:hover img, .celeb-open:focus-visible img { transform: scale(1.03); }
+.celeb-open:focus-visible { outline: 2px solid var(--deep-blush); outline-offset: 3px; }
+.celeb-zoom { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(255, 255, 255, .92); color: var(--deep-blush); box-shadow: 0 2px 8px rgba(63, 33, 32, .18); }
+.celeb-zoom .i { width: 16px; height: 16px; }
+.celeb figcaption { pointer-events: none; }
+@media (max-width: 720px) {
+  .celeb-row { max-width: 440px; }
+  .celeb { width: 100%; }
+}
+.celeb figcaption { position: static; display: block; text-align: center; background: none; padding: .55rem .4rem .15rem; font-size: 1.15rem; }

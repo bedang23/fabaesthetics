@@ -36,6 +36,11 @@ class SeoPages
         foreach (Catalog::GROUPS as $key => $g) {
             $pages['group-' . $key] = ['label' => $g['name'], 'path' => '/services/' . $key, 'section' => 'Treatment groups', 'index' => false];
         }
+        // Pillar landing pages: indexed by default once switched on (they are off — 404 — until then)
+        foreach (LandingPages::all() as $key => $p) {
+            $pages[$key] = ['label' => LandingPages::plain($p['name']) . (LandingPages::isLive($key) ? '' : ' (page is OFF)'),
+                'path' => '/' . $p['slug'], 'section' => 'Landing pages', 'index' => true];
+        }
         try {
             $cats = Schema::hasTable('blogs') ? DB::table('blogs')->select('category')->distinct()->orderBy('category')->pluck('category') : [];
         } catch (\Throwable $e) {
@@ -69,6 +74,9 @@ class SeoPages
             case 'blogs':
                 return ['Fab Aesthetic Blog | Expert Skincare Tips, Trends & Solutions',
                     'Stay updated with Fab Aesthetic’s blog. Explore skincare tips, trends, treatment guides, and expert advice to keep your skin glowing and healthy year-round.'];
+        }
+        if ($p = LandingPages::find($key)) {
+            return [$p['meta_title'], $p['meta_description']];
         }
         if (str_starts_with($key, 'group-') && ($g = Catalog::GROUPS[substr($key, 6)] ?? null)) {
             return [$g['name'] . ' in Andheri West, Mumbai | Fab Aesthetics', $g['blurb'] . ' Led by Dr. Samreen Khan at Fab Aesthetics, Oshiwara.'];

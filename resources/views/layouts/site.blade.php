@@ -15,6 +15,7 @@
 <link rel="preload" href="{{ asset('d5/fonts/brand/inter-latin-var.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ asset('d5/css/brand.css') }}?v={{ @filemtime(public_path('d5/css/brand.css')) }}">
 @endif
+@stack('styles')
 </head>
 <body class="@yield('body_class')">
 <a class="skip-link" href="#main">Skip to content</a>

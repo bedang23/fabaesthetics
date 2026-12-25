@@ -91,6 +91,28 @@
     .fab-range{ font-size:.78rem; line-height:1.3; margin-top:2px; }
     .fab-lead-line{ font-size:.85rem; margin-top:2px; }
     .fab-leads tr.is-new .fab-lead-name{ font-weight:700; }
+    /* landing pages */
+    .fab-lp-list{ display:grid; grid-template-columns:repeat(auto-fill,minmax(420px,1fr)); gap:16px; }
+    @media (max-width:575px){ .fab-lp-list{ grid-template-columns:1fr; } }
+    .fab-lp-card{ margin:0; border-left:4px solid #d6cbcd; }
+    .fab-lp-card.is-live{ border-left-color:#28a745; }
+    .fab-lp-top{ display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+    .fab-lp-title{ font-size:1.05rem; font-weight:700; margin:.5rem 0 .2rem; color:#33262b; }
+    .fab-lp-url{ font-size:.82rem; color:#7a6461; word-break:break-all; }
+    .fab-lp-switch{ flex:none; }
+    .fab-lp-meta{ display:grid; grid-template-columns:1fr 1fr; gap:8px 16px; margin:14px 0 12px; font-size:.86rem; }
+    .fab-lp-meta dt{ font-weight:600; color:#7a6461; font-size:.74rem; text-transform:uppercase; letter-spacing:.04em; }
+    .fab-lp-meta dd{ margin:0; }
+    .fab-lp-actions{ display:flex; gap:6px; flex-wrap:wrap; }
+    /* celebrities */
+    .fab-celeb-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; }
+    .fab-celeb-card{ border:1px solid #ecdfe2; border-radius:10px; overflow:hidden; background:#fff; display:flex; flex-direction:column; }
+    .fab-celeb-card.is-hidden .fab-celeb-photo img{ opacity:.4; }
+    .fab-celeb-photo{ background:var(--fab-soft); height:220px; display:flex; align-items:center; justify-content:center; padding:8px; }
+    .fab-celeb-photo img{ max-width:100%; max-height:100%; object-fit:contain; border-radius:6px; }
+    .fab-celeb-body{ padding:10px 12px 12px; }
+    .fab-celeb-actions{ margin-top:8px; display:flex; gap:6px; flex-wrap:wrap; }
+    .fab-celeb-preview{ max-width:260px; max-height:260px; border-radius:8px; border:1px solid #eee; display:block; }
     /* sidebar */
     .fab-brand-mark{ width:30px; height:auto; max-height:40px; margin-left:.6rem; margin-right:.6rem; opacity:1; box-shadow:none!important; }
     .nav-sidebar .nav-header{ color:rgba(255,255,255,.45); font-size:.72rem; letter-spacing:.08em; padding:.9rem 1rem .35rem; }
@@ -213,6 +235,13 @@
             </a>
           </li>
 
+          <li class="nav-header">MARKETING</li>
+          <li class="nav-item">
+            <a href="{{ url('/admin/landing-pages') }}" class="nav-link {{ Request::is('admin/landing-pages*') ? 'active' : '' }}">
+              <i class="nav-icon fas fa-rocket"></i><p>Landing pages</p>
+            </a>
+          </li>
+
           <li class="nav-header">CONTENT</li>
           <li class="nav-item">
             <a href="{{ url('/admin/service/list') }}" class="nav-link {{ Request::is('admin/service*') ? 'active' : '' }}">
@@ -222,6 +251,11 @@
           <li class="nav-item">
             <a href="{{ url('/admin/blog/list') }}" class="nav-link {{ Request::is('admin/blog*') ? 'active' : '' }}">
               <i class="nav-icon fas fa-newspaper"></i><p>Blogs</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="{{ url('/admin/celebrities') }}" class="nav-link {{ Request::is('admin/celebrities*') ? 'active' : '' }}">
+              <i class="nav-icon fas fa-star"></i><p>Celebrities</p>
             </a>
           </li>
 

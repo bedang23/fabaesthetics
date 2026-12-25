@@ -19,7 +19,7 @@
   ];
 @endphp
 
-@if(config('menu.hero') !== 'illustration')
+@if(config('menu.hero') === 'photo')
 @push('preload')
 <link rel="preload" as="image" imagesrcset="{{ \App\Support\Img::srcset($heroSlides[0]['image'], 1200) }}" imagesizes="(min-width: 960px) 56vw, 100vw" fetchpriority="high">
 @endpush
@@ -45,9 +45,9 @@
       </div>
     </div>
   </div>
-  @if(config('menu.hero') === 'illustration')
-  <div class="hero-media hero-media--art">
-    @include('site.parts.hero-illustration')
+  @if(in_array(config('menu.hero'), ['arch', 'illustration']))
+  <div class="hero-media {{ config('menu.hero') === 'arch' ? 'hero-media--arch' : 'hero-media--art' }}">
+    @include(config('menu.hero') === 'arch' ? 'site.parts.hero-arch' : 'site.parts.hero-illustration')
     <a class="hero-caption" href="{{ $c['map_link'] }}" target="_blank" rel="noopener">
       <svg class="i"><use href="#i-pin"/></svg>
       <span><small>Visit the clinic</small>Vicino Mega Mall, Oshiwara, Andheri West</span>
@@ -196,11 +196,16 @@
       <p class="eyebrow">Trusted by celebrities</p>
       <h2 class="h2" id="celebs-title">Familiar faces, the same personal care</h2>
     </div>
+    {{-- Managed in Admin → Celebrities. Each photo keeps its own shape (no cropping); click to enlarge. --}}
     <div class="celeb-row">
-      @foreach($c['celebrities'] as $cel)
-        <figure class="celeb">
-          {!! \App\Support\Img::tag($cel['image'], $cel['name'] . ' with Dr. Samreen Khan at Fab Aesthetics', '(min-width: 900px) 30vw, 80vw', ['max' => 800]) !!}
-          <figcaption>{{ $cel['name'] }}</figcaption>
+      @foreach(\App\Models\Celebrity::forHomePage() as $cel)
+        @php [$cw, $ch] = \App\Support\Img::dimensions($cel->image); $alt = $cel->name . ' with Dr. Samreen Khan at Fab Aesthetics'; @endphp
+        <figure class="celeb" style="--ar: {{ $cw && $ch ? round($cw / $ch, 4) : '0.8' }}">
+          <button type="button" class="celeb-open" data-lightbox="{{ \App\Support\Img::url($cel->image, 1600) }}" data-caption="{{ $alt }}" aria-label="Enlarge photo: {{ $alt }}">
+            {!! \App\Support\Img::tag($cel->image, $alt, '(min-width: 900px) 34vw, 92vw', ['max' => 1200]) !!}
+            <span class="celeb-zoom" aria-hidden="true"><svg class="i"><use href="#i-search"/></svg></span>
+          </button>
+          <figcaption>{{ $cel->name }}</figcaption>
         </figure>
       @endforeach
     </div>

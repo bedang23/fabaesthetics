@@ -97,6 +97,26 @@ and shares the identical backend code (design1–4 are now retired; only design5
 - First run / after deploy: `php artisan migrate` (additive, guarded) then `php artisan images:optimize`
   (pre-builds WebP variants into `public/cache/img`, gitignored).
 
+## Pillar landing pages (Google Ads) — Admin → Landing pages (`/admin/landing-pages`)
+
+- 5 pages from the SEO team's doc, content **verbatim** in `config/landing.php` (`**bold**` = their keywords,
+  rendered as `<strong>` by `LandingPages::md()`). Don't reword it; regenerate from their doc if they send changes.
+- URLs (their target slugs, root level): `/hair-restoration-regrowth-mumbai`, `/body-contouring-fillers-tightening-mumbai`,
+  `/skin-rejuvenation-anti-aging-mumbai`, `/acne-scar-pigmentation-treatment-mumbai`, `/regenerative-medicine-skin-repair-mumbai`.
+- **OFF by default** (`site_settings` key `landing_live.lp-…`). Off = 404 for visitors and Google, not in the sitemap;
+  a logged-in admin sees a preview with a yellow banner + noindex. On = indexable (SEO dashboard key `lp-…`) + sitemap.
+- View `site/pillar.blade.php` + `public/d5/css/pillar.css` (loaded via `@stack('styles')`); forms post to
+  `landingpageform.submit`, so leads land in Landing Page Enquiries (page_url tells you which page).
+- Old `/landing-page` (noindex) is untouched.
+
+## Home page extras
+
+- Hero background = the clinic's lit arch sign (`site/parts/hero-arch.blade.php`, CSS at the end of `brand.css`,
+  damask `public/d5/img/hero/arch-damask.webp`, lettering mask `public/d5/img/brand/sign-lettering.png`).
+  `D5_HERO=photo|illustration` switches back to the older options.
+- Celebrities: `celebrities` table, Admin → Celebrities (add/edit/hide/order/delete, uploads resized to
+  `public/images/celebs`). Photos are never cropped (each keeps its aspect ratio) and open in the lightbox.
+
 ## Where things are
 
 - Public views: `resources/views/layouts/site.blade.php`, `resources/views/site/*.blade.php`,

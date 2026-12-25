@@ -307,6 +307,10 @@ class FrontendController extends Controller
                 $row = SeoPages::row($key);
                 $urls[] = array_filter(['loc' => $row->canonical_url ?? url(SeoPages::all()[$key]['path']), 'priority' => $priority, 'changefreq' => $freq]);
             }
+            foreach (\App\Support\LandingPages::all() as $key => $p) {
+                if (!\App\Support\LandingPages::isLive($key) || !SeoPages::indexable($key)) continue;
+                $urls[] = ['loc' => SeoPages::row($key)->canonical_url ?? url($p['slug']), 'priority' => '0.8'];
+            }
             foreach (Catalog::groups() as $g) {
                 if (!SeoPages::indexable('group-' . $g['key'])) continue;
                 $urls[] = ['loc' => SeoPages::row('group-' . $g['key'])->canonical_url ?? $g['url'], 'priority' => '0.8', 'image' => asset($g['image']),
