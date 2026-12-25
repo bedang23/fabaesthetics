@@ -323,7 +323,6 @@
 
 
 <script src="{{asset('ckeditor/ckeditor.js')}}"></script>
-<script src="{{asset('ckfinder/ckfinder.js')}}"></script>
 
 <script type="text/javascript">
     $(document).ready(function () {
