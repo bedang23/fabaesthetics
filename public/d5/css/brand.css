@@ -177,7 +177,7 @@ h1, h2, h3, h4, h5 { font-weight: 400; letter-spacing: -.015em; }
 .arch-wash { position: absolute; top: 0; width: 30%; height: 60%; pointer-events: none;
   background: radial-gradient(ellipse 50% 70% at 50% 0%, rgba(255, 226, 240, .10), transparent 75%); }
 .arch-wash--l { left: 4%; } .arch-wash--r { right: 4%; }
-.arch { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+.arch-scene .arch { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
   width: min(56%, 430px); height: 80%; min-height: 300px;
   border-radius: 1000px 1000px 0 0;  /* large radius → a true semicircle top at any width */
   background:
@@ -199,8 +199,8 @@ h1, h2, h3, h4, h5 { font-weight: 400; letter-spacing: -.015em; }
                               #d6ae4e 68%, #f8e3a0 77%, #7a5412 88%, #c79a3a 100%);
   -webkit-mask: url('../img/brand/sign-lettering.png') center / contain no-repeat;
           mask: url('../img/brand/sign-lettering.png') center / contain no-repeat; }
-@media (max-width: 1020px) { .hero-media--arch { aspect-ratio: 10 / 9; } .arch { width: min(58%, 380px); } }
-@media (max-width: 560px) { .arch { width: 66%; height: 82%; min-height: 0; } }
+@media (max-width: 1020px) { .hero-media--arch { aspect-ratio: 10 / 9; } .arch-scene .arch { width: min(58%, 380px); } }
+@media (max-width: 560px) { .arch-scene .arch { width: 66%; height: 82%; min-height: 0; } }
 
 /* Celebrities: every photo keeps its own shape (portrait or landscape) at a shared height — never cropped — and opens larger on click */
 .celeb-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: clamp(16px, 2.5vw, 28px); max-width: 1160px; margin-inline: auto; }
