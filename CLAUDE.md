@@ -111,9 +111,11 @@ and shares the identical backend code (design1–4 are now retired; only design5
 
 ## Home page extras
 
-- Hero background = the clinic's lit arch sign (`site/parts/hero-arch.blade.php`, CSS at the end of `brand.css`,
-  damask `public/d5/img/hero/arch-damask.webp`, lettering mask `public/d5/img/brand/sign-lettering.png`).
-  `D5_HERO=photo|illustration` switches back to the older options.
+- Hero = the clinic reception drawn from the client's photo (`site/parts/hero-reception.blade.php`, one SVG):
+  three lit arches (gold monogram · glass door · wide main "FAB AESTHETICS" sign), crystal chandeliers, marble mural,
+  fluted plum desk, shell chair, sofa, table, rug. Textures in `public/d5/img/hero/` (arch-damask.webp,
+  mural-marble.webp, monogram-mask.png) + `d5/img/brand/sign-lettering.png`. `D5_HERO=arch|photo|illustration`
+  switches to the older options.
 - Celebrities: `celebrities` table, Admin → Celebrities (add/edit/hide/order/delete, uploads resized to
   `public/images/celebs`). Photos are never cropped (each keeps its aspect ratio) and open in the lightbox.
 
