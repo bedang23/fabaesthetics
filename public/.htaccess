@@ -7,6 +7,11 @@
 
     RewriteEngine On
 
+    # Never show /public/ in a URL (the old trailing-slash bug sent visitors and Google to /public/about,
+    # a duplicate of every page). THE_REQUEST = what the browser asked for, so internal rewrites never match.
+    RewriteCond %{THE_REQUEST} ^[A-Z]+\s/public(/[^\s]*)?\s [NC]
+    RewriteRule ^ https://%{HTTP_HOST}%1 [R=301,L,NE]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
