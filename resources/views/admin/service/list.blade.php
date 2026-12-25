@@ -69,7 +69,7 @@
                         <td class="text-center fab-actions" style="white-space:nowrap;">
                           <a href="{{ route('service.show', ['category'=>$value->category,'slug'=>$value->slug]) }}" target="_blank" class="btn btn-sm btn-outline-secondary" title="View"><i class="fas fa-eye"></i></a>
                           <a href="{{url('/admin/service/edit')}}/{{$value->id}}" class="btn btn-sm btn-primary" title="Edit"><i class="fas fa-edit"></i></a>
-                          <a href="javascript:void(0);" onclick="deleteRow({{$value->id}})" class="btn btn-sm btn-danger" title="Delete"><i class="fas fa-trash"></i></a>
+                          @if(\App\Support\AdminRole::allows('admin/service/delete'))<a href="javascript:void(0);" onclick="deleteRow({{$value->id}})" class="btn btn-sm btn-danger" title="Delete"><i class="fas fa-trash"></i></a>@endif
                         </td>
                     </tr>
                   @empty

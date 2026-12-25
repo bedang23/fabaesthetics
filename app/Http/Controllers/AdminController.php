@@ -23,7 +23,7 @@ class AdminController extends Controller
     public function index()
     {
         if(session()->has('user')) {
-            return redirect('admin/dashboard');
+            return redirect(\App\Support\AdminRole::home());
         } else {
             return view('admin/login');
         }
@@ -38,9 +38,10 @@ class AdminController extends Controller
                 $request->session()->regenerate(); // new session id after login (prevents session fixation)
                 $session = session()->put('user',$username);
                 $sessionuser = session()->put('userdata',$admin);
+                session()->put('role', $admin[0]['role'] ?? 'admin');
                 $value=session()->get('user');
                 if (isset($value)){
-                      return redirect('admin/dashboard');
+                      return redirect(\App\Support\AdminRole::home());
                 }
                 else{
 
@@ -103,7 +104,7 @@ class AdminController extends Controller
     public function logout()
     {
         if(session()->has('user')) {
-            session()->forget('user');
+            session()->forget(['user', 'userdata', 'role']);
             return redirect('admin')->with('success', 'You have been logged out successfully.');
         } else {
             return redirect('admin')->with('error', 'You are not logged in.');

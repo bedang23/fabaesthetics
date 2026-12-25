@@ -19,6 +19,13 @@ class AdminAuth
             }
             return redirect('/admin');
         }
+        // limited logins (e.g. the SEO person) only reach their own sections
+        if (!\App\Support\AdminRole::allows($request->path())) {
+            if ($request->expectsJson()) {
+                return response()->json(['message' => 'Your login does not have access to this.'], 403);
+            }
+            return redirect(\App\Support\AdminRole::home())->with('error', 'Your login does not have access to that page.');
+        }
         return $next($request);
     }
 }

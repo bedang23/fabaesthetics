@@ -178,7 +178,7 @@
         <a class="nav-link" data-widget="pushmenu" href="#" role="button" aria-label="Show or hide the menu"><i class="fas fa-bars"></i></a>
       </li>
     </ul>
-    <a href="{{ url('admin/dashboard') }}" aria-label="Dashboard">
+    <a href="{{ url(\App\Support\AdminRole::home()) }}" aria-label="Home">
       <img src="{{ asset('assets/images/logo.png') }}" alt="Fab Aesthetics" class="fab-navbar-logo">
     </a>
 
@@ -207,7 +207,7 @@
 
   <!-- Main Sidebar Container -->
   <aside class="main-sidebar sidebar-dark-primary elevation-4">
-    <a href="{{ url('admin/dashboard') }}" class="brand-link">
+    <a href="{{ url(\App\Support\AdminRole::home()) }}" class="brand-link">
       <img src="{{ asset('d5/img/brand/monogram-pink.png') }}" alt="" class="brand-image fab-brand-mark">
       <span class="brand-text">Fab Aesthetics</span>
     </a>
@@ -215,6 +215,7 @@
     <div class="sidebar">
       <nav class="mt-2" aria-label="Admin menu">
         <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+          @if(\App\Support\AdminRole::allows('admin/dashboard'))
           <li class="nav-item">
             <a href="{{ url('/admin/dashboard') }}" class="nav-link {{ Request::is('admin/dashboard') ? 'active' : '' }}">
               <i class="nav-icon fas fa-home"></i><p>Dashboard</p>
@@ -234,6 +235,7 @@
               <p>Landing Page Enquiries @if($newLanding)<span class="badge fab-new-badge right" title="{{ $newLanding }} new">{{ $newLanding }}</span>@endif</p>
             </a>
           </li>
+          @endif
 
           <li class="nav-header">MARKETING</li>
           <li class="nav-item">
@@ -253,11 +255,13 @@
               <i class="nav-icon fas fa-newspaper"></i><p>Blogs</p>
             </a>
           </li>
+          @if(\App\Support\AdminRole::allows('admin/celebrities'))
           <li class="nav-item">
             <a href="{{ url('/admin/celebrities') }}" class="nav-link {{ Request::is('admin/celebrities*') ? 'active' : '' }}">
               <i class="nav-icon fas fa-star"></i><p>Celebrities</p>
             </a>
           </li>
+          @endif
 
           <li class="nav-header">SEO</li>
           <li class="nav-item">
