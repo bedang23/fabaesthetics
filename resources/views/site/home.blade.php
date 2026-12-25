@@ -45,9 +45,10 @@
       </div>
     </div>
   </div>
-  @if(in_array(config('menu.hero'), ['arch', 'illustration']))
-  <div class="hero-media {{ config('menu.hero') === 'arch' ? 'hero-media--arch' : 'hero-media--art' }}">
-    @include(config('menu.hero') === 'arch' ? 'site.parts.hero-arch' : 'site.parts.hero-illustration')
+  @php $heroArt = ['reception' => ['hero-media--reception', 'site.parts.hero-reception'], 'arch' => ['hero-media--arch', 'site.parts.hero-arch'], 'illustration' => ['hero-media--art', 'site.parts.hero-illustration']][config('menu.hero')] ?? null; @endphp
+  @if($heroArt)
+  <div class="hero-media {{ $heroArt[0] }}">
+    @include($heroArt[1])
     <a class="hero-caption" href="{{ $c['map_link'] }}" target="_blank" rel="noopener">
       <svg class="i"><use href="#i-pin"/></svg>
       <span><small>Visit the clinic</small>Vicino Mega Mall, Oshiwara, Andheri West</span>

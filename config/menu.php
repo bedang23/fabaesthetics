@@ -10,9 +10,10 @@
 
 return [
 
-    // Home hero visual: 'arch' (the reception sign: lit arch + gold lettering, client's choice Dec 2026),
-    // 'photo' (clinic photo crossfade, design-5) or 'illustration' (SVG reception, design-5b/6)
-    'hero' => env('D5_HERO', 'arch'),
+    // Home hero visual: 'reception' (the clinic's reception drawn as SVG: plum wall, lit arches, monogram, sign,
+    // chandeliers, fluted desk — client's choice Dec 2026), 'arch' (just the lit sign arch),
+    // 'photo' (clinic photo crossfade, design-5) or 'illustration' (generic SVG reception, design-5b/6)
+    'hero' => env('D5_HERO', 'reception'),
 
     // Colour/typography theme: 'atelier' (espresso & bronze, design-5/5b) or 'brand' (client brand book Nov 2026:
     // Deep Blush / Cashmere / Rich Wood / Dust / Olive / Concrete, Gambetta + Inter → design-6)

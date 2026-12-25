@@ -218,3 +218,9 @@ h1, h2, h3, h4, h5 { font-weight: 400; letter-spacing: -.015em; }
   .celeb { width: 100%; }
 }
 .celeb figcaption { position: static; display: block; text-align: center; background: none; padding: .55rem .4rem .15rem; font-size: 1.15rem; }
+
+/* Home hero: the reception scene (site/parts/hero-reception.blade.php) */
+.hero-media--reception { background: #6a0f3c; overflow: hidden; }
+.hero-media--reception::after { background: linear-gradient(90deg, rgba(63, 16, 38, .35), transparent 12%); }
+.hero-reception { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+@media (max-width: 1020px) { .hero-media--reception { aspect-ratio: 10 / 9; } }
