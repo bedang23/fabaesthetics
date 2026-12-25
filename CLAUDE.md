@@ -3,11 +3,15 @@
 **This is the live codebase** (client approved demo/design-6 and it went live on 29 Nov 2026). Built Nov 2026 from a copy of design1 after the client rejected designs 1/2/4 and asked for the
 layout pattern of queensbydrumaira.com plus her handwritten section order: clinic logo → clinic picture → meet the
 founder → clinic pics → Skin Booster / Anti-Wrinkle / Dermal Filler / Thread Lift → "Our services: Skin tightening,
-face lift & beyond". Only this folder matters now; design1–4 are retired (no need to mirror backend changes there).
+face lift & beyond". Only this folder matters now. The old design1–5 Laravel folders were deleted on 25 Dec 2026;
+the design options survive as static HTML in `E:\Project\Fabaesthetics\new\client-preview` (designs 1, 2, 4, 5, 5b, 6),
+and Design 3 (never in client-preview) as source in `E:\Project\Fabaesthetics\website\archive\design3-skin-science-source.zip`.
 
 - Client's treatment list lives in `config/menu.php` (items with a `slug` link to DB service pages, the rest open the
   booking pop-up). Parts: `site/parts/menu-grid.blade.php`, `site/parts/book-modal.blade.php`,
-  `site/parts/hero-illustration.blade.php`. Run on port 8105.
+  `site/parts/hero-illustration.blade.php`.
+- Local dev runs from this clone: start PostgreSQL 17 (`pg_ctl -D "C:/Program Files/PostgreSQL/17/data" start`), then
+  `php artisan serve --port=8105`. `.env` (gitignored) points at local Postgres `u885799198_fabaesthetics`.
 - Look: defaults are now `D5_THEME=brand` + `D5_HERO=illustration` (= design 6) in `config/menu.php`; the old
   `atelier` theme (espresso & bronze) and `photo` hero still exist behind those switches. Brand theme =
   `public/d5/css/brand.css` (Deep Blush #671c32, Cashmere #e8a2af, Rich Wood #3f2120, Dust #eac9ba, Olive #797056,
@@ -35,16 +39,16 @@ injections / treatment". `config/compliance.php` holds the banned list + rewrite
 (`Compliance::error`), the SEO dashboard flags them, and `php artisan content:compliance` scans the DB and every
 rendered page (`--fix` rewrites content, renames slugs and adds 301s). The Botox page is now
 `/services/skin-treatment/anti-wrinkle-treatment` (301 from botox-treatment); the before/after image was cropped
-(caption removed) to `assets/images/before-after/anti-wrinkle.jpg`; original kept in `storage/app/retired-assets`.
+(caption removed) to `assets/images/before-after/anti-wrinkle.jpg`; original was in design5's `storage/app/retired-assets` (deleted with that folder; never put it back).
 The "Botox Magic" YouTube video and the patient review that named the product were removed from `config/clinic.php`.
-Local content backup from before the rewrite: `storage/app/backups/content-before-compliance-2026-11-29.sql`.
+Local content backup from before the rewrite: `E:\Project\Fabaesthetics\website\archive\content-before-compliance-2026-11-29.sql`.
 
 ## Live since 29 Nov 2026 — deploying changes
 
 Deploys go through git (see DEPLOYMENT.md): commit to `main` of `bedang23/fabaesthetics`, then `git pull` on the server.
 The local clone is `E:\Project\Fabaesthetics\website\website` (`git config core.longpaths true` is needed on Windows:
-ckfinder has very long thumbnail paths). `E:\Project\Fabaesthetics\new\design5` was the working folder for the redesign
-(not a repo; its `vendor/` and `composer.lock` were built on PHP 8.4 — never commit that lock).
+ckfinder has very long thumbnail paths). Edit, test and commit here directly (the old design5 working copy is gone).
+The local `vendor/` is built on PHP 8.4 — never commit a `composer.lock` regenerated locally.
 
 Server gotchas learned at launch:
 - Web PHP is **8.1** (alt-php81 handler in the root `.htaccess`), CLI is 8.2 — keep code 8.1-compatible
