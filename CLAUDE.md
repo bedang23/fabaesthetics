@@ -72,6 +72,10 @@ Admin panel notes:
 - List tables use DataTables responsive: give always-visible columns (name, actions) the class `all`.
 - Favicon links live in `partials/favicons.blade.php` (used by the site and admin); bump `?v=` when icons change.
 - Every admin route except `/admin` and `/admin/login` sits in the `admin.auth` middleware group (routes/web.php).
+- Roles (`admin.role`, put in the session at login, `App\Support\AdminRole`): `admin`/`editor` = everything;
+  `seo` (login `seo`, for the SEO person) = SEO dashboard, redirects, landing pages, edit treatments/blogs (no delete),
+  own password — never enquiries/exports/dashboard/celebrities. New admin sections are blocked for `seo` unless added
+  to `AdminRole::SEO_ALLOWED`.
   Deletes are POST + CSRF, never GET links.
 - Enquiries: `contacts` (contact form) and `forms` (landing page) share `LeadAdminController`, `admin/leads.blade.php`
   and `partials/leads-table.blade.php`; statuses live in `App\Support\Leads::STATUSES`. NULL status = enquiries from
